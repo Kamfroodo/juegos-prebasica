@@ -1,0 +1,48 @@
+/* Juego "Tarjetas flash": una tarjeta grande que se da vuelta al pulsarla. */
+.flash {
+  width: min(100%, 52rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.pantalla:has(.flash) .volver { font-size: 2rem; }
+
+.flash-contador { display: flex; align-items: center; gap: 1.2rem; font-size: 1.6rem; font-weight: 800; }
+.flash-flecha { font: inherit; font-size: 1.3rem; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; cursor: pointer; }
+
+.flash-tarjeta {
+  font: inherit;
+  width: 100%;
+  min-height: min(55vh, 26rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  color: var(--tinta);
+  background: #fff;
+  border: 0.35rem solid var(--tinta);
+  border-radius: 1.5rem;
+  box-shadow: 0 0.5rem 0 rgba(43, 33, 64, 0.35);
+  cursor: pointer;
+  animation: flash-entra 0.25s ease-out;
+}
+.flash-tarjeta.reverso { background: #fff1c9; }
+.flash-dibujo { display: flex; justify-content: center; gap: 0.2em; font-size: clamp(3rem, calc(40vw / var(--cantidad, 1)), 8rem); line-height: 1; }
+.flash-texto { font-size: clamp(1.8rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+
+.flash-pie { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.flash-icono {
+  font: inherit; font-size: 1.5rem; width: 3.2rem; height: 3.2rem;
+  border-radius: 50%; border: 2px solid var(--tinta); background: #fff; cursor: pointer;
+}
+.flash-mezclar { font-size: 1.1rem; }
+
+.flash .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
+.flash .btn-primario { background: #1f5fbf; color: #fff; }
+
+@keyframes flash-entra { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .flash-tarjeta { animation: none; } }

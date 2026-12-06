@@ -103,6 +103,23 @@ describe('App', () => {
     expect(screen.getByText(/Pregunta 1 de 5/)).toBeTruthy();
   });
 
+  it('la tarjeta Tarjetas flash abre su página, el creador y el juego, y "Probar un ejemplo" abre el de ejemplo', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Tarjetas flash/ }));
+    expect(screen.getByRole('heading', { name: 'Tarjetas flash' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Probar un ejemplo' }));
+    expect(screen.getByText(/1 de 5/)).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Volver'));
+    fireEvent.click(screen.getByRole('button', { name: 'Crear plantilla' }));
+    expect(screen.getByRole('heading', { name: 'Crea tus tarjetas flash' })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Frente de la tarjeta 1'), { target: { value: 'Sol' } });
+    fireEvent.change(screen.getByLabelText('Reverso de la tarjeta 1'), { target: { value: 'Amarillo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Probar el juego' }));
+    expect(screen.getByRole('button', { name: /^Frente: Sol/ })).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Volver'));
+    expect(screen.getByLabelText('Reverso de la tarjeta 1').value).toBe('Amarillo');
+  });
+
   it('Funciones muestra sus seis apartados', () => {
     render(<App juegos={juegos} />);
     fireEvent.click(screen.getByRole('button', { name: 'Funciones' }));

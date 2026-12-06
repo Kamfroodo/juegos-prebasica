@@ -1,4 +1,4 @@
-import { almacenUnir, almacenCuestionario } from './almacen.js';
+import { almacenUnir, almacenCuestionario, almacenFlash } from './almacen.js';
 
 const { cargar: cargarActividades, guardar: guardarActividad, eliminar: eliminarActividad } = almacenUnir;
 
@@ -79,5 +79,16 @@ describe('almacén de cuestionarios', () => {
       { id: 'c', titulo: 't', preguntas },
     ]));
     expect(almacenCuestionario.cargar(a).map((x) => x.id)).toEqual(['c']);
+  });
+});
+
+describe('almacén de tarjetas flash', () => {
+  it('guarda, carga e ignora formatos rotos', () => {
+    const a = falso();
+    const tarjetas = [{ frente: 'Gato', reverso: 'miau' }];
+    almacenFlash.guardar({ id: null, titulo: ' Animales ', tarjetas }, a);
+    expect(almacenFlash.cargar(a)[0]).toMatchObject({ titulo: 'Animales', tarjetas });
+    a.setItem('profejuega.actividades.flash', JSON.stringify([{ id: 'x', titulo: 'Roto', tarjetas: [{ frente: 1 }] }]));
+    expect(almacenFlash.cargar(a)).toEqual([]);
   });
 });

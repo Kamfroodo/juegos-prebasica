@@ -4,7 +4,7 @@
 export const PLANTILLAS = [
   { id: 'parejas', nombre: 'Creador de juegos para unir', icono: '🔗', texto: 'Arrastra y suelta cada palabra junto a su definición.', pagina: 'plantilla-unir' },
   { id: 'cuestionario', nombre: 'Cuestionario', icono: '✅', texto: 'Una serie de preguntas de opción múltiple. Pulsa la respuesta correcta para continuar.', pagina: 'plantilla-cuestionario' },
-  { id: 'flash', nombre: 'Tarjetas flash', icono: '🃏', texto: 'Ponte a prueba usando tarjetas con indicaciones en el anverso y respuestas en el reverso.' },
+  { id: 'flash', nombre: 'Tarjetas flash', icono: '🃏', texto: 'Ponte a prueba usando tarjetas con indicaciones en el anverso y respuestas en el reverso.', pagina: 'plantilla-flash' },
   { id: 'grupo', nombre: 'Ordenar por grupo', icono: '🧺', texto: 'Arrastra y suelta cada elemento en su grupo correcto.', juegoId: 'agrupar' },
   { id: 'frase', nombre: 'Completar la frase', icono: '✏️', texto: 'Una actividad "cloze" en la que arrastras y sueltas palabras en espacios en blanco dentro de un texto.' },
   { id: 'concurso', nombre: 'Concurso de preguntas', icono: '🏆', texto: 'Un cuestionario de opción múltiple con límite de tiempo, comodines y una ronda de bonificación.' },

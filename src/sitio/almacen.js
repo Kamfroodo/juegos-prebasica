@@ -64,3 +64,9 @@ const preguntasValidas = (a) =>
   );
 
 export const almacenCuestionario = crearAlmacen({ clave: 'profejuega.actividades.cuestionario', esValida: preguntasValidas });
+
+// --- Tarjetas flash ---
+const tarjetasValidas = (a) =>
+  Array.isArray(a.tarjetas) && a.tarjetas.every((t) => typeof t?.frente === 'string' && typeof t?.reverso === 'string');
+
+export const almacenFlash = crearAlmacen({ clave: 'profejuega.actividades.flash', esValida: tarjetasValidas });

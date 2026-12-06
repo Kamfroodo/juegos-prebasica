@@ -12,6 +12,9 @@ import PlantillaCuestionario from './sitio/PlantillaCuestionario.jsx';
 import CreadorCuestionario from './sitio/CreadorCuestionario.jsx';
 import UnirParejas from './juegos/unirParejas/UnirParejas.jsx';
 import Cuestionario from './juegos/cuestionario/Cuestionario.jsx';
+import PlantillaFlash from './sitio/PlantillaFlash.jsx';
+import CreadorFlash from './sitio/CreadorFlash.jsx';
+import TarjetasFlash from './juegos/tarjetasFlash/TarjetasFlash.jsx';
 
 // Pantallas del sitio, además de Inicio (que necesita los juegos y se dibuja aparte).
 // Las de la barra son funciones, planes, registro y login; las demás se abren desde otras pantallas.
@@ -24,10 +27,12 @@ const SECCIONES = {
   'creador-unir': CreadorUnir,
   'plantilla-cuestionario': PlantillaCuestionario,
   'creador-cuestionario': CreadorCuestionario,
+  'plantilla-flash': PlantillaFlash,
+  'creador-flash': CreadorFlash,
 };
 
 // Juegos que no son demos de la portada: se abren desde la página de su plantilla.
-const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario };
+const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario, 'tarjetas-flash': TarjetasFlash };
 
 export default function App({ juegos = JUEGOS }) {
   const [vista, setVista] = useState('inicio');

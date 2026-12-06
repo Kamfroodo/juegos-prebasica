@@ -1,0 +1,74 @@
+import { useState } from 'react';
+import { tarjetas as TARJETAS } from '../../contenido/tarjetas.js';
+import { hablar } from '../../lib/voz.js';
+import { prepararTarjetas, mezclarTarjetas, estadoInicial, darVuelta, mover, segmentar } from './logica.js';
+import './tarjetasFlash.css';
+
+export default function TarjetasFlash({ tarjetas: datos = TARJETAS }) {
+  const [tarjetas, setTarjetas] = useState(() => prepararTarjetas(datos));
+  const [estado, setEstado] = useState(estadoInicial);
+
+  if (tarjetas.length === 0) {
+    return (
+      <p role="alert" className="aviso">
+        No hay tarjetas para jugar. Agrégalas en src/contenido/tarjetas.js
+      </p>
+    );
+  }
+
+  const total = tarjetas.length;
+  const tarjeta = tarjetas[estado.indice];
+  const texto = estado.vuelta ? tarjeta.reverso : tarjeta.frente;
+  const dibujo = estado.vuelta ? tarjeta.dibujoReverso : tarjeta.dibujoFrente;
+
+  return (
+    <div className="flash">
+      <div className="flash-contador">
+        <button type="button" className="flash-flecha" aria-label="Tarjeta anterior" onClick={() => setEstado(mover(estado, -1, total))}>
+          ◀
+        </button>
+        <span>{estado.indice + 1} de {total}</span>
+        <button type="button" className="flash-flecha" aria-label="Tarjeta siguiente" onClick={() => setEstado(mover(estado, 1, total))}>
+          ▶
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className={`flash-tarjeta${estado.vuelta ? ' reverso' : ''}`}
+        aria-label={`${estado.vuelta ? 'Reverso' : 'Frente'}: ${dibujo ? `${dibujo} ` : ''}${texto}. Pulsa para dar vuelta la tarjeta.`}
+        onClick={() => setEstado(darVuelta(estado))}
+      >
+        {dibujo && (
+          <span className="flash-dibujo" aria-hidden="true" style={{ '--cantidad': [...segmentar(dibujo)].length }}>
+            {segmentar(dibujo).map((d, i) => <span key={i}>{d}</span>)}
+          </span>
+        )}
+        <span className="flash-texto" aria-hidden="true">{texto}</span>
+      </button>
+
+      <div className="flash-pie">
+        <button type="button" className="btn btn-claro btn-grande" onClick={() => setEstado(darVuelta(estado))}>
+          Girar
+        </button>
+        <button type="button" className="flash-icono" aria-label="Leer la tarjeta en voz alta" onClick={() => hablar(texto)}>
+          🗣️
+        </button>
+        <button type="button" className="btn btn-primario btn-grande" onClick={() => setEstado(mover(estado, 1, total))}>
+          Siguiente
+        </button>
+      </div>
+
+      <button
+        type="button"
+        className="enlace-texto flash-mezclar"
+        onClick={() => {
+          setTarjetas(mezclarTarjetas(tarjetas));
+          setEstado(estadoInicial());
+        }}
+      >
+        🔀 Mezclar las tarjetas
+      </button>
+    </div>
+  );
+}
