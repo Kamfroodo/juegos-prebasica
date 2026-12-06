@@ -42,6 +42,9 @@ import ArmarPalabra from './juegos/armarPalabra/ArmarPalabra.jsx';
 import PlantillaCajas from './sitio/PlantillaCajas.jsx';
 import CreadorCajas from './sitio/CreadorCajas.jsx';
 import Cajas from './juegos/cajas/Cajas.jsx';
+import PlantillaPatron from './sitio/PlantillaPatron.jsx';
+import CreadorPatron from './sitio/CreadorPatron.jsx';
+import Patron from './juegos/patron/Patron.jsx';
 
 // Pantallas del sitio, además de Inicio (que necesita los juegos y se dibuja aparte).
 // Las de la barra son funciones, planes, registro y login; las demás se abren desde otras pantallas.
@@ -74,10 +77,12 @@ const SECCIONES = {
   'creador-letras': CreadorLetras,
   'plantilla-cajas': PlantillaCajas,
   'creador-cajas': CreadorCajas,
+  'plantilla-patron': PlantillaPatron,
+  'creador-patron': CreadorPatron,
 };
 
 // Juegos que no son demos de la portada: se abren desde la página de su plantilla.
-const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario, 'tarjetas-flash': TarjetasFlash, clasificar: Clasificar, 'completar-frase': CompletarFrase, reto: Reto, cartas: Cartas, 'busca-pareja': BuscaPareja, rueda: Rueda, oracion: OrdenarOracion, 'armar-palabra': ArmarPalabra, cajas: Cajas };
+const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario, 'tarjetas-flash': TarjetasFlash, clasificar: Clasificar, 'completar-frase': CompletarFrase, reto: Reto, cartas: Cartas, 'busca-pareja': BuscaPareja, rueda: Rueda, oracion: OrdenarOracion, 'armar-palabra': ArmarPalabra, cajas: Cajas, patron: Patron };
 
 export default function App({ juegos = JUEGOS }) {
   const [vista, setVista] = useState('inicio');

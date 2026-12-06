@@ -4,24 +4,18 @@ import { BENEFICIOS, PLANTILLAS } from './plantillas.js';
 export default function Inicio({ juegos, onJugar, onIr }) {
   const existe = (id) => juegos.some((j) => j.id === id);
   const listas = PLANTILLAS.filter((p) => p.pagina);
-  const CIFRAS = [
-    { icono: '🧩', numero: PLANTILLAS.length, texto: 'plantillas de actividades' },
-    { icono: '✅', numero: listas.length, texto: 'listas para crear ya' },
-    { icono: '🎮', numero: juegos.length, texto: 'juegos para probar' },
-    { icono: '⚡', numero: '1 min', texto: 'para crear una actividad' },
-  ];
 
   return (
     <>
       <section className="hero">
         <div>
           <h1>
-            <span>Arma tu juego</span>
-            en un abrir y cerrar de ojos
+            <span>¡Tu clase, jugando!</span>
+            Crea juegos que tus niños no quieren dejar
           </h1>
           <p className="hero-texto">
-            Escribe lo que quieres enseñar y tu curso ya puede jugarlo. Si prefieres, la IA te echa una mano con las ideas.
-            Menos tiempo planificando, más tiempo con tus niños.
+            Escribe lo que quieres enseñar, elige una plantilla y en minutos tu curso ya está jugando y aprendiendo.
+            Muy pronto la IA también te ayudará con las ideas. Menos tiempo planificando, más tiempo con tus niños.
           </p>
           <div className="hero-botones">
             <button type="button" className="btn btn-primario btn-grande" onClick={() => onIr('registro')}>
@@ -32,31 +26,17 @@ export default function Inicio({ juegos, onJugar, onIr }) {
             </button>
           </div>
         </div>
-        <div className="hero-visual" aria-hidden="true">
-          {PLANTILLAS.slice(0, 4).map((p) => (
-            <span key={p.id} className="hero-ficha">{p.icono}</span>
+        <ul className="hero-visual" aria-label="Plantillas destacadas">
+          {PLANTILLAS.filter((p) => p.pagina).slice(0, 4).map((p) => (
+            <li key={p.id}>
+              <button type="button" className="hero-ficha" onClick={() => onIr(p.pagina)}>
+                <span className="hero-ficha-icono" aria-hidden="true">{p.icono}</span>
+                <span className="hero-ficha-nombre">{p.nombre}</span>
+              </button>
+            </li>
           ))}
-          <div className="hero-etiqueta">
-            <span className="icono">🎓</span>
-            <span>
-              <strong>{PLANTILLAS.length}</strong>
-              <span>plantillas para tu aula</span>
-            </span>
-          </div>
-        </div>
+        </ul>
       </section>
-
-      <ul className="cifras" aria-label="ProfeJuega en cifras">
-        {CIFRAS.map((c) => (
-          <li key={c.texto} className="cifra">
-            <span className="cifra-icono" aria-hidden="true">{c.icono}</span>
-            <span>
-              <strong>{c.numero}</strong>
-              <span>{c.texto}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
 
       <section className="seccion" aria-labelledby="t-juegos">
         <h2 id="t-juegos">Pruébalo ahora con tu clase</h2>
@@ -77,22 +57,9 @@ export default function Inicio({ juegos, onJugar, onIr }) {
         </div>
       </section>
 
-      <section className="seccion" aria-labelledby="t-beneficios">
-        <h2 id="t-beneficios">Todo lo que necesitas para planificar</h2>
-        <ul className="beneficios">
-          {BENEFICIOS.map((b) => (
-            <li key={b.id} className="beneficio">
-              <span className="beneficio-icono" aria-hidden="true">{b.icono}</span>
-              <h3>{b.titulo}</h3>
-              <p>{b.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="seccion seccion-tinte" aria-labelledby="t-plantillas">
-        <h2 id="t-plantillas">Más información sobre nuestras plantillas</h2>
-        <p className="subtitulo">Selecciona una plantilla para obtener más información</p>
+        <h2 id="t-plantillas">Juegos didácticos para usar y crear</h2>
+        <p className="subtitulo">Elige una plantilla, juégala tal cual o créala con tu propio contenido, y mira cómo tus alumnos se motivan y aprenden jugando.</p>
         <ul className="plantillas">
           {PLANTILLAS.map((p) => {
             const jugable = !p.pagina && p.juegoId && existe(p.juegoId);
@@ -124,6 +91,19 @@ export default function Inicio({ juegos, onJugar, onIr }) {
               </li>
             );
           })}
+        </ul>
+      </section>
+
+      <section className="seccion" aria-labelledby="t-beneficios">
+        <h2 id="t-beneficios">Todo lo que necesitas para planificar</h2>
+        <ul className="beneficios">
+          {BENEFICIOS.map((b) => (
+            <li key={b.id} className="beneficio">
+              <span className="beneficio-icono" aria-hidden="true">{b.icono}</span>
+              <h3>{b.titulo}</h3>
+              <p>{b.texto}</p>
+            </li>
+          ))}
         </ul>
       </section>
 

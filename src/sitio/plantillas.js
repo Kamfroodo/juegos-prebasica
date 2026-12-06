@@ -14,6 +14,7 @@ export const PLANTILLAS = [
   { id: 'reordenar', nombre: 'Arma la oración', icono: '↔️', texto: 'Pon las palabras revueltas en su lugar para formar cada oración.', pagina: 'plantilla-oracion' },
   { id: 'anagrama', nombre: 'Ordena las letras', icono: '🔤', texto: 'Lleva cada letra a su casilla para formar la palabra o la frase.', pagina: 'plantilla-letras' },
   { id: 'abrecajas', nombre: 'Cajas sorpresa', icono: '🎁', texto: 'Abre las cajas de a una y descubre la sorpresa que esconde cada una.', pagina: 'plantilla-cajas' },
+  { id: 'patron', nombre: 'Completa el patrón', icono: '🔁', texto: 'Mira la secuencia de dibujos y elige el que sigue para completarla.', pagina: 'plantilla-patron' },
 ];
 
 // Beneficios principales de la portada. Textos provisionales: se afinarán con las necesidades de las docentes.

@@ -39,13 +39,6 @@ describe('App', () => {
     }
   });
 
-  it('la portada muestra cifras reales: plantillas, listas para crear y juegos', () => {
-    render(<App juegos={juegos} />);
-    const cifras = within(screen.getByRole('list', { name: 'ProfeJuega en cifras' }));
-    expect(cifras.getByText('plantillas de actividades').previousSibling.textContent).toBe('12');
-    expect(cifras.getByText('juegos para probar').previousSibling.textContent).toBe('2');
-  });
-
   it('los demos de juegos van arriba de "Todo lo que necesitas para planificar"', () => {
     render(<App juegos={juegos} />);
     const demos = screen.getByRole('heading', { name: 'Pruébalo ahora con tu clase' });

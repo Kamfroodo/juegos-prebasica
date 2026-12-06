@@ -131,3 +131,16 @@ const cajasValidas = (a) =>
   Array.isArray(a.cajas) && a.cajas.every((c) => typeof c?.texto === 'string' && (c.dibujo === undefined || typeof c.dibujo === 'string'));
 
 export const almacenCajas = crearAlmacen({ clave: 'profejuega.actividades.cajas', esValida: cajasValidas });
+
+// --- Completa el patrón ---
+const patronesValidos = (a) =>
+  Array.isArray(a.patrones) &&
+  a.patrones.every(
+    (p) =>
+      Array.isArray(p?.secuencia) &&
+      p.secuencia.every((d) => typeof d === 'string') &&
+      typeof p.respuesta === 'string' &&
+      (p.distractores === undefined || (Array.isArray(p.distractores) && p.distractores.every((d) => typeof d === 'string'))),
+  );
+
+export const almacenPatron = crearAlmacen({ clave: 'profejuega.actividades.patron', esValida: patronesValidos });

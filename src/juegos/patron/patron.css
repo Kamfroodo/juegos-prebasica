@@ -1,0 +1,21 @@
+/* Juego "Completa el patrón": una fila de dibujos con un espacio al final y opciones abajo. */
+.patron {
+  width: min(100%, 70rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+.pantalla:has(.patron) .volver { font-size: 2rem; }
+
+.patron-contador { margin: 0; font-size: 1.6rem; font-weight: 800; }
+.patron-secuencia { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem 1.2rem; background: #fff; border: 0.3rem solid var(--tinta); border-radius: 1.5rem; box-shadow: 0 0.4rem 0 rgba(43, 33, 64, 0.35); }
+.patron-elemento { display: grid; place-items: center; width: clamp(4.5rem, 10vw, 7rem); aspect-ratio: 1; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; background: #fff1c9; border-radius: 1rem; }
+.patron .patron-hueco { width: clamp(5rem, 11vw, 7.5rem); min-width: 0; aspect-ratio: 1; min-height: 0; padding: 0; font-size: clamp(2.6rem, 6vw, 4.4rem); }
+.patron .patron-hueco.llena { border-style: solid; background: var(--verde); }
+.patron-banco { gap: 1.2rem; }
+.patron .pieza { font-size: clamp(3rem, 7vw, 5rem); min-width: 6.5rem; min-height: 6.5rem; }
+
+.patron .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
+.patron .btn-primario { background: #1f5fbf; color: #fff; }
