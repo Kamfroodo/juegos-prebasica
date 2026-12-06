@@ -1,0 +1,3 @@
+Videos de las plantillas (MP4, H.264, 720p, idealmente menos de 20 MB).
+El nombre de cada archivo debe coincidir EXACTO (mayusculas y espacios) con el de src/sitio/videos.js.
+Si un archivo no existe, la pagina de esa plantilla no muestra el reproductor.

@@ -426,3 +426,5 @@
 }
 
 .creador-dibujo-largo { font-size: 1.6rem; letter-spacing: 0.1em; }
+
+.plantilla-video { width: 100%; max-width: 40rem; border: 3px solid #2b2140; border-radius: 1rem; background: #000; }
