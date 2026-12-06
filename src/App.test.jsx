@@ -79,6 +79,30 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Creador de juegos para unir' })).toBeTruthy();
   });
 
+  it('la tarjeta Cuestionario abre su página; Crear plantilla abre el creador; Probar abre el juego', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Cuestionario/ }));
+    expect(screen.getByRole('heading', { name: 'Cuestionario' })).toBeTruthy();
+    expect(screen.getByText(/opción múltiple en minutos/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Crear plantilla' }));
+    expect(screen.getByRole('heading', { name: 'Crea tu cuestionario' })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Texto de la pregunta 1'), { target: { value: '¿Color del cielo?' } });
+    fireEvent.change(screen.getByLabelText('Respuesta 1, pregunta 1'), { target: { value: 'Azul' } });
+    fireEvent.change(screen.getByLabelText('Respuesta 2, pregunta 1'), { target: { value: 'Rojo' } });
+    fireEvent.click(screen.getByLabelText('Marcar la respuesta 1 de la pregunta 1 como correcta'));
+    fireEvent.click(screen.getByRole('button', { name: 'Probar el juego' }));
+    expect(screen.getByRole('heading', { name: '¿Color del cielo?' })).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Volver'));
+    expect(screen.getByLabelText('Respuesta 2, pregunta 1').value).toBe('Rojo');
+  });
+
+  it('"Probar un ejemplo" del cuestionario abre el juego con las preguntas de ejemplo', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Cuestionario/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Probar un ejemplo' }));
+    expect(screen.getByText(/Pregunta 1 de 5/)).toBeTruthy();
+  });
+
   it('Funciones muestra sus seis apartados', () => {
     render(<App juegos={juegos} />);
     fireEvent.click(screen.getByRole('button', { name: 'Funciones' }));

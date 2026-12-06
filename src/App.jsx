@@ -8,7 +8,10 @@ import Registro from './sitio/Registro.jsx';
 import Login from './sitio/Login.jsx';
 import PlantillaUnir from './sitio/PlantillaUnir.jsx';
 import CreadorUnir from './sitio/CreadorUnir.jsx';
+import PlantillaCuestionario from './sitio/PlantillaCuestionario.jsx';
+import CreadorCuestionario from './sitio/CreadorCuestionario.jsx';
 import UnirParejas from './juegos/unirParejas/UnirParejas.jsx';
+import Cuestionario from './juegos/cuestionario/Cuestionario.jsx';
 
 // Pantallas del sitio, además de Inicio (que necesita los juegos y se dibuja aparte).
 // Las de la barra son funciones, planes, registro y login; las demás se abren desde otras pantallas.
@@ -19,10 +22,12 @@ const SECCIONES = {
   login: Login,
   'plantilla-unir': PlantillaUnir,
   'creador-unir': CreadorUnir,
+  'plantilla-cuestionario': PlantillaCuestionario,
+  'creador-cuestionario': CreadorCuestionario,
 };
 
 // Juegos que no son demos de la portada: se abren desde la página de su plantilla.
-const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas };
+const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario };
 
 export default function App({ juegos = JUEGOS }) {
   const [vista, setVista] = useState('inicio');

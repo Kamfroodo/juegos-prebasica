@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PALETA } from './paletaEmojis.js';
+import Guardadas from './Guardadas.jsx';
 import { cargarActividades, guardarActividad, eliminarActividad } from './almacen.js';
 import {
   MAX_POR_RONDA,
@@ -23,7 +24,6 @@ export default function CreadorUnir({ onIr, onJugar }) {
   const [activa, setActiva] = useState(null); // fila donde se pone el dibujo de la paleta: { r, clave }
   const [guardadas, setGuardadas] = useState(() => cargarActividades());
   const [aviso, setAviso] = useState('');
-  const [confirmando, setConfirmando] = useState(null);
 
   const errores = intento ? validar(borrador, { exigirTitulo: intento === 'guardar' }) : null;
   const cambiar = (nuevo) => {
@@ -92,7 +92,6 @@ export default function CreadorUnir({ onIr, onJugar }) {
   const eliminar = (id) => {
     const res = eliminarActividad(id);
     setGuardadas(res.lista);
-    setConfirmando(null);
     if (borrador.id === id) setBorrador((b) => ({ ...b, id: null }));
     setAviso(res.ok ? 'Actividad eliminada.' : 'No se pudo eliminar en este navegador.');
   };
@@ -226,36 +225,13 @@ export default function CreadorUnir({ onIr, onJugar }) {
       </div>
       {aviso && <p className="aviso-form" role="status">{aviso}</p>}
 
-      <div className="creador-guardadas">
-        <h2>Tus actividades guardadas</h2>
-        <p className="subtitulo">Se guardan en este navegador, en este computador.</p>
-        {guardadas.length === 0 ? (
-          <p className="subtitulo">Todavía no has guardado ninguna.</p>
-        ) : (
-          <ul className="guardadas">
-            {guardadas.map((a) => (
-              <li key={a.id} className="guardada">
-                <span className="guardada-nombre">
-                  <strong>{a.titulo}</strong>
-                  <span>{a.rondas.length} {a.rondas.length === 1 ? 'ronda' : 'rondas'}</span>
-                </span>
-                <span className="guardada-botones">
-                  <button type="button" className="btn btn-claro" aria-label={`Jugar ${a.titulo}`} onClick={() => onJugar('unir-parejas', { rondas: a.rondas })}>Jugar</button>
-                  <button type="button" className="btn btn-claro" aria-label={`Editar ${a.titulo}`} onClick={() => editar(a)}>Editar</button>
-                  {confirmando === a.id ? (
-                    <>
-                      <button type="button" className="btn btn-peligro" aria-label={`Confirmar eliminar ${a.titulo}`} onClick={() => eliminar(a.id)}>Sí, eliminar</button>
-                      <button type="button" className="enlace-texto" onClick={() => setConfirmando(null)}>Cancelar</button>
-                    </>
-                  ) : (
-                    <button type="button" className="btn btn-claro" aria-label={`Eliminar ${a.titulo}`} onClick={() => setConfirmando(a.id)}>Eliminar</button>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <Guardadas
+        actividades={guardadas}
+        detalle={(a) => `${a.rondas.length} ${a.rondas.length === 1 ? 'ronda' : 'rondas'}`}
+        onJugar={(a) => onJugar('unir-parejas', { rondas: a.rondas })}
+        onEditar={editar}
+        onEliminar={eliminar}
+      />
     </section>
   );
 }

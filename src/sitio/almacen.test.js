@@ -1,4 +1,4 @@
-import { cargarActividades, guardarActividad, eliminarActividad } from './almacen.js';
+import { cargarActividades, guardarActividad, eliminarActividad, almacenCuestionario } from './almacen.js';
 
 const falso = () => {
   const datos = new Map();
@@ -53,5 +53,29 @@ describe('almacén de actividades', () => {
 
   it('sin localStorage disponible no se cae', () => {
     expect(cargarActividades(undefined)).toEqual([]);
+  });
+});
+
+describe('almacén de cuestionarios', () => {
+  const preguntas = [{ pregunta: '¿2 + 2?', dibujo: '', opciones: ['3', '4'], correcta: 1 }];
+
+  it('guarda y vuelve a cargar, sin mezclarse con las actividades de unir', () => {
+    const a = falso();
+    guardarActividad({ id: null, titulo: 'Unir', rondas }, a);
+    const { ok, lista } = almacenCuestionario.guardar({ id: null, titulo: ' Sumas ', preguntas }, a);
+    expect(ok).toBe(true);
+    expect(lista).toHaveLength(1);
+    expect(almacenCuestionario.cargar(a)[0]).toMatchObject({ titulo: 'Sumas', preguntas });
+    expect(cargarActividades(a)).toHaveLength(1);
+  });
+
+  it('ignora cuestionarios con formato roto (correcta fuera de rango, opciones que no son texto)', () => {
+    const a = falso();
+    a.setItem('profejuega.actividades.cuestionario', JSON.stringify([
+      { id: 'a', titulo: 't', preguntas: [{ pregunta: 'x', opciones: ['1', '2'], correcta: 5 }] },
+      { id: 'b', titulo: 't', preguntas: [{ pregunta: 'x', opciones: [1, 2], correcta: 0 }] },
+      { id: 'c', titulo: 't', preguntas },
+    ]));
+    expect(almacenCuestionario.cargar(a).map((x) => x.id)).toEqual(['c']);
   });
 });

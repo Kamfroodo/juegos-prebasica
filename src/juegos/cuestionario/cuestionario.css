@@ -1,0 +1,58 @@
+/* Juego "Cuestionario": una pregunta a la vez con opciones grandes. */
+.cuestionario {
+  width: min(100%, 60rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.pantalla:has(.cuestionario) .volver { font-size: 2rem; }
+
+.cuestionario-barra { display: flex; justify-content: center; align-items: center; gap: 1.5rem; font-size: 1.4rem; font-weight: 700; }
+.cuestionario-icono {
+  font: inherit;
+  font-size: 1.5rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  border: 2px solid var(--tinta);
+  background: #fff;
+  cursor: pointer;
+}
+
+.cuestionario-pregunta { display: flex; align-items: center; justify-content: center; gap: 1.2rem; text-align: center; flex-wrap: wrap; }
+.cuestionario-pregunta h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2; }
+.cuestionario-dibujo { font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; }
+
+.cuestionario-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cuestionario-opcion {
+  font: inherit;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 700;
+  min-height: 5.5rem;
+  padding: 1rem 1.2rem;
+  color: #fff;
+  background: var(--color);
+  border: 0.35rem solid var(--tinta);
+  border-radius: 1.2rem;
+  box-shadow: 0 0.35rem 0 rgba(43, 33, 64, 0.35);
+  cursor: pointer;
+}
+.cuestionario-opcion:hover { filter: brightness(1.08); }
+.cuestionario-opcion.descartada { opacity: 0.35; cursor: default; box-shadow: none; filter: grayscale(0.6); }
+.cuestionario-opcion.acertada { background: #1f8a4c; }
+.cuestionario-opcion[aria-disabled='true']:not(.acertada):not(.descartada) { cursor: default; opacity: 0.7; }
+
+.cuestionario-estado { min-height: 1.6em; margin: 0; text-align: center; font-size: 1.3rem; font-weight: 700; }
+.cuestionario-pie { display: flex; justify-content: center; min-height: 3.5rem; }
+
+.cuestionario-final { align-items: center; gap: 1.5rem; text-align: center; }
+.cuestionario-final .celebracion { font-size: clamp(4rem, 10vw, 7rem); }
+.cuestionario-resultado { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; }
+
+.cuestionario .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); }
+.cuestionario .btn-primario { background: #1f5fbf; color: #fff; }
+
+@media (max-width: 40rem) {
+  .cuestionario-opciones { grid-template-columns: minmax(0, 1fr); }
+}
