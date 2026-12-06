@@ -15,6 +15,33 @@ import Cuestionario from './juegos/cuestionario/Cuestionario.jsx';
 import PlantillaFlash from './sitio/PlantillaFlash.jsx';
 import CreadorFlash from './sitio/CreadorFlash.jsx';
 import TarjetasFlash from './juegos/tarjetasFlash/TarjetasFlash.jsx';
+import PlantillaGrupos from './sitio/PlantillaGrupos.jsx';
+import CreadorGrupos from './sitio/CreadorGrupos.jsx';
+import Clasificar from './juegos/clasificar/Clasificar.jsx';
+import PlantillaFrases from './sitio/PlantillaFrases.jsx';
+import CreadorFrases from './sitio/CreadorFrases.jsx';
+import CompletarFrase from './juegos/completarFrase/CompletarFrase.jsx';
+import PlantillaReto from './sitio/PlantillaReto.jsx';
+import CreadorReto from './sitio/CreadorReto.jsx';
+import Reto from './juegos/reto/Reto.jsx';
+import PlantillaCartas from './sitio/PlantillaCartas.jsx';
+import CreadorCartas from './sitio/CreadorCartas.jsx';
+import Cartas from './juegos/cartas/Cartas.jsx';
+import PlantillaPareja from './sitio/PlantillaPareja.jsx';
+import CreadorPareja from './sitio/CreadorPareja.jsx';
+import BuscaPareja from './juegos/buscaPareja/BuscaPareja.jsx';
+import PlantillaRueda from './sitio/PlantillaRueda.jsx';
+import CreadorRueda from './sitio/CreadorRueda.jsx';
+import Rueda from './juegos/rueda/Rueda.jsx';
+import PlantillaOracion from './sitio/PlantillaOracion.jsx';
+import CreadorOracion from './sitio/CreadorOracion.jsx';
+import OrdenarOracion from './juegos/ordenarOracion/OrdenarOracion.jsx';
+import PlantillaLetras from './sitio/PlantillaLetras.jsx';
+import CreadorLetras from './sitio/CreadorLetras.jsx';
+import ArmarPalabra from './juegos/armarPalabra/ArmarPalabra.jsx';
+import PlantillaCajas from './sitio/PlantillaCajas.jsx';
+import CreadorCajas from './sitio/CreadorCajas.jsx';
+import Cajas from './juegos/cajas/Cajas.jsx';
 
 // Pantallas del sitio, además de Inicio (que necesita los juegos y se dibuja aparte).
 // Las de la barra son funciones, planes, registro y login; las demás se abren desde otras pantallas.
@@ -29,10 +56,28 @@ const SECCIONES = {
   'creador-cuestionario': CreadorCuestionario,
   'plantilla-flash': PlantillaFlash,
   'creador-flash': CreadorFlash,
+  'plantilla-grupos': PlantillaGrupos,
+  'creador-grupos': CreadorGrupos,
+  'plantilla-frases': PlantillaFrases,
+  'creador-frases': CreadorFrases,
+  'plantilla-reto': PlantillaReto,
+  'creador-reto': CreadorReto,
+  'plantilla-cartas': PlantillaCartas,
+  'creador-cartas': CreadorCartas,
+  'plantilla-pareja': PlantillaPareja,
+  'creador-pareja': CreadorPareja,
+  'plantilla-rueda': PlantillaRueda,
+  'creador-rueda': CreadorRueda,
+  'plantilla-oracion': PlantillaOracion,
+  'creador-oracion': CreadorOracion,
+  'plantilla-letras': PlantillaLetras,
+  'creador-letras': CreadorLetras,
+  'plantilla-cajas': PlantillaCajas,
+  'creador-cajas': CreadorCajas,
 };
 
 // Juegos que no son demos de la portada: se abren desde la página de su plantilla.
-const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario, 'tarjetas-flash': TarjetasFlash };
+const JUEGOS_DE_PLANTILLA = { 'unir-parejas': UnirParejas, cuestionario: Cuestionario, 'tarjetas-flash': TarjetasFlash, clasificar: Clasificar, 'completar-frase': CompletarFrase, reto: Reto, cartas: Cartas, 'busca-pareja': BuscaPareja, rueda: Rueda, oracion: OrdenarOracion, 'armar-palabra': ArmarPalabra, cajas: Cajas };
 
 export default function App({ juegos = JUEGOS }) {
   const [vista, setVista] = useState('inicio');

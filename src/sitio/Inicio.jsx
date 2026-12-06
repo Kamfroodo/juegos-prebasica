@@ -16,11 +16,11 @@ export default function Inicio({ juegos, onJugar, onIr }) {
       <section className="hero">
         <div>
           <h1>
-            <span>Crea una actividad</span>
-            en 1 minuto
+            <span>Arma tu juego</span>
+            en un abrir y cerrar de ojos
           </h1>
           <p className="hero-texto">
-            Añade tu contenido y dale a jugar. O deja que la IA lo escriba por ti.
+            Escribe lo que quieres enseñar y tu curso ya puede jugarlo. Si prefieres, la IA te echa una mano con las ideas.
             Menos tiempo planificando, más tiempo con tus niños.
           </p>
           <div className="hero-botones">

@@ -1,0 +1,27 @@
+/* Juego "Gira la ruleta": una rueda grande que gira y se detiene en un elemento. */
+.rueda {
+  width: min(100%, 40rem);
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.pantalla:has(.rueda) .volver { font-size: 2rem; }
+
+.rueda-tablero { position: relative; width: min(100%, 30rem, 62vh); aspect-ratio: 1; }
+.rueda-svg { width: 100%; height: 100%; display: block; will-change: transform; filter: drop-shadow(0 0.4rem 0 rgba(43, 33, 64, 0.35)); }
+.rueda-flecha { position: absolute; top: -0.9rem; left: 50%; z-index: 1; transform: translateX(-50%); font-size: 2.6rem; line-height: 1; color: #c0302f; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; }
+.rueda-svg text { font-family: inherit; font-weight: 800; user-select: none; }
+
+.rueda-resultado { min-height: 3.6rem; display: flex; align-items: center; justify-content: center; gap: 0.8rem; font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 800; text-align: center; }
+.rueda-gano-dibujo { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; }
+
+.rueda-pie { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.rueda-icono { font: inherit; font-size: 1.5rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; cursor: pointer; }
+.rueda-opcion { display: flex; align-items: center; gap: 0.6rem; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.rueda-opcion input { width: 1.4rem; height: 1.4rem; accent-color: #1f5fbf; }
+
+.rueda .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
+.rueda .btn-primario { background: #1f5fbf; color: #fff; }
+.rueda .btn:disabled { opacity: 0.5; cursor: default; }

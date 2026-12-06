@@ -1,13 +1,18 @@
 import { barajarDistinto } from '../../lib/barajar.js';
 
-// Crea una ronda: casillas vacías (una por letra) y las letras mezcladas.
+// Lo que ocupa en las casillas el espacio entre las palabras de una frase: no es una letra, ya viene puesto.
+export const ESPACIO = 'espacio';
+
+// Crea una ronda: casillas vacías (una por letra) y las letras mezcladas. Sirve para una palabra o una frase:
+// los espacios entre palabras quedan fijos y no se convierten en letras para colocar.
 // Cada letra lleva un id (su posición original) para distinguir letras repetidas.
 export function crearRonda(palabra, azar = Math.random) {
-  const texto = palabra.normalize('NFC');
-  const letras = [...texto].map((letra, id) => ({ id, letra }));
+  const texto = palabra.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const caracteres = [...texto];
+  const letras = caracteres.map((letra, id) => ({ id, letra })).filter((l) => l.letra !== ' ');
   return {
     palabra: texto,
-    casillas: Array(letras.length).fill(null),
+    casillas: caracteres.map((c) => (c === ' ' ? ESPACIO : null)),
     letras: barajarDistinto(letras, azar, (l) => l.letra),
   };
 }

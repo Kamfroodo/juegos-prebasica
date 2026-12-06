@@ -1,9 +1,9 @@
 import PaginaPlantilla from './PaginaPlantilla.jsx';
 
 const PARRAFOS = [
-  'Las Tarjetas flash son una forma sencilla de repasar: cada tarjeta tiene una indicación en el anverso y la respuesta en el reverso.',
-  'La docente escribe sus tarjetas, y los estudiantes las dan vuelta una a una para ponerse a prueba. Se pueden mezclar para repasar en otro orden.',
-  'Los estudiantes no necesitan ninguna app. Sirve para cualquier asignatura, curso y dispositivo.',
+  'Las Tarjetas flash son una manera simple de repasar: cada tarjeta muestra una pista por delante y la respuesta por detrás.',
+  'Tú escribes las tarjetas y los niños las van dando vuelta una a una para comprobar lo que recuerdan. También puedes mezclarlas para repasar en un orden distinto cada vez.',
+  'No hay nada que instalar: se juega directo en el navegador. Sirve para cualquier tema que quieras reforzar con tu grupo.',
 ];
 
 export default function PlantillaFlash(props) {

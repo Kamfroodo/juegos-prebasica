@@ -76,3 +76,29 @@ describe('armarPalabra: lógica', () => {
     expect(estaCompleta(r)).toBe(true);
   });
 });
+
+describe('armarPalabra: frases', () => {
+  it('los espacios quedan fijos y no se convierten en letras', () => {
+    const r = crearRonda('el sol');
+    expect(r.letras.map((l) => l.letra).sort().join('')).toBe('ellos');
+    expect(r.casillas).toEqual([null, null, 'espacio', null, null, null]);
+    expect(r.letras).toHaveLength(5);
+  });
+
+  it('limpia los espacios sobrantes', () => {
+    expect(crearRonda('  el   sol ').palabra).toBe('el sol');
+  });
+
+  it('una frase se completa al colocar todas las letras (el espacio ya cuenta como puesto)', () => {
+    let r = crearRonda('a b');
+    expect(estaCompleta(r)).toBe(false);
+    r = colocar(r, r.letras.find((l) => l.letra === 'a').id, 0).ronda;
+    r = colocar(r, r.letras.find((l) => l.letra === 'b').id, 2).ronda;
+    expect(estaCompleta(r)).toBe(true);
+  });
+
+  it('no se puede colocar nada en la casilla del espacio', () => {
+    const r = crearRonda('a b');
+    expect(colocar(r, r.letras[0].id, 1).acierto).toBe(false);
+  });
+});

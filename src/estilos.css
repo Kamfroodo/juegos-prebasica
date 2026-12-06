@@ -93,6 +93,7 @@ body {
 .zona-dibujo { font-size: clamp(5rem, 15vw, 11rem); line-height: 1; }
 .fila { display: flex; flex-wrap: wrap; gap: 2.5vmin; justify-content: center; align-items: center; }
 .letra { text-transform: uppercase; font-weight: 700; }
+.letra-espacio { display: inline-block; width: 5vmin; }
 
 .dos-columnas {
   display: grid;

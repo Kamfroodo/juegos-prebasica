@@ -1,0 +1,63 @@
+/* Juego "Cajas sorpresa": cajas de regalo numeradas que se abren una por una. */
+.cajas {
+  width: min(100%, 64rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.pantalla:has(.cajas) .volver { font-size: 2rem; }
+
+.cajas-contador { margin: 0; font-size: 1.5rem; font-weight: 800; text-align: center; }
+
+.cajas-descubierto {
+  width: min(100%, 36rem);
+  min-height: 11rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: #fff1c9;
+  border: 0.35rem solid var(--tinta);
+  border-radius: 1.5rem;
+  box-shadow: 0 0.5rem 0 rgba(43, 33, 64, 0.35);
+}
+.cajas-gran-dibujo { display: flex; justify-content: center; gap: 0.2em; font-size: clamp(3rem, calc(30vw / var(--cantidad, 1)), 6.5rem); line-height: 1; animation: cajas-salta 0.4s ease-out; }
+.cajas-gran-texto { font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 800; text-align: center; overflow-wrap: anywhere; }
+.cajas-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.cajas-rejilla { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; width: 100%; }
+.caja-sorpresa {
+  font: inherit;
+  width: 9.5rem;
+  min-height: 9.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.6rem;
+  color: var(--tinta);
+  background: #d6ebff;
+  border: 0.3rem solid var(--tinta);
+  border-radius: 1.2rem;
+  box-shadow: 0 0.35rem 0 rgba(43, 33, 64, 0.35);
+  cursor: pointer;
+}
+.caja-sorpresa:nth-child(4n + 2) { background: #ffd9ea; }
+.caja-sorpresa:nth-child(4n + 3) { background: #d3f3e3; }
+.caja-sorpresa:nth-child(4n) { background: #e8dcf8; }
+.caja-sorpresa:hover:not(.abierta) { filter: brightness(1.06); transform: translateY(-2px); }
+.caja-sorpresa.abierta { background: #fff; border-style: dashed; box-shadow: none; cursor: default; }
+.caja-sorpresa.reciente { border-style: solid; box-shadow: 0 0 0 0.3rem #ffc83d; }
+.caja-icono { font-size: 3.6rem; line-height: 1; }
+.caja-numero { font-size: 1.3rem; font-weight: 800; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+
+.cajas .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
+.cajas .btn-primario { background: #1f5fbf; color: #fff; }
+
+@keyframes cajas-salta { from { transform: scale(0.4); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cajas-gran-dibujo { animation: none; } .caja-sorpresa { transition: none; } }

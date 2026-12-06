@@ -21,7 +21,7 @@ No hay linter ni TypeScript: es JavaScript puro, React 19 + Vite. Vitest corre c
 
 Dos productos en una sola app:
 1. **Cuatro juegos para niños de prebásica** (4–5 años), proyectados en sala y jugados con mouse: sin instrucciones escritas, errores sin castigo, piezas ≥ 90 px. Son las "demos" de la portada.
-2. **ProfeJuega**, sitio para docentes (barra: Inicio, Funciones, Planes, Registro, Iniciar sesión) con *plantillas* para que la docente cree sus propias actividades. Es lo que se está construyendo, una plantilla a la vez.
+2. **ProfeJuega**, sitio para docentes (barra: Inicio, Funciones, Planes, Registro, Iniciar sesión) con *plantillas* para que la docente cree sus propias actividades. Las 12 tarjetas de plantilla ya tienen página, creador y juego; lo que sigue son cuentas, IA y los pendientes de la dueña del proyecto.
 
 `docs/superpowers/` (spec y plan) describe solo el producto 1; el sitio es posterior y no está documentado ahí. Debe funcionar offline.
 
@@ -29,10 +29,10 @@ Dos productos en una sola app:
 
 **Navegación sin router** ([src/App.jsx](src/App.jsx)): estado `vista` (pantalla del sitio) y `jugando` (`{ id, props }`). El sitio se deja **montado pero `hidden`** mientras hay un juego en pantalla, para que lo que la docente escribe en un creador no se pierda al probar. Hay tres registros distintos, no los confundas:
 - `SECCIONES` (en App.jsx): pantallas del sitio (`funciones`, `planes`, `plantilla-unir`, `creador-unir`…). Reciben `onIr` y `onJugar(id, props)`.
-- `JUEGOS_DE_PLANTILLA` (App.jsx): juegos que se abren desde un creador con contenido propio.
+- `JUEGOS_DE_PLANTILLA` (App.jsx): juegos que se abren desde un creador con contenido propio. Puede reutilizar un juego que también es demo (p. ej. `armar-palabra`, usado por "Ordena las letras").
 - `JUEGOS` ([src/juegos/index.js](src/juegos/index.js)): solo las 4 demos de la portada. `registro.test.jsx` exige exactamente 4; **no registres juegos de plantilla aquí**.
 
-**Patrón de plantilla** (ver "Unir" y "Cuestionario" como referencia). Una plantilla son cuatro piezas:
+**Patrón de plantilla** (ver "Unir", "Cuestionario" o "Busca la pareja" como referencia). Una plantilla son cuatro piezas:
 1. Tarjeta en [src/sitio/plantillas.js](src/sitio/plantillas.js) con `pagina: '<ruta>'` (sin `pagina`, la tarjeta es informativa o abre una demo vía `juegoId`).
 2. Página de presentación: `PlantillaX.jsx` = `PaginaPlantilla` con ícono, texto, `rutaCrear` y `juegoEjemplo`.
 3. Creador `CreadorX.jsx`: el borrador vive en estado local; la lógica pura (alta/baja de filas, `validar`, conversión a datos del juego, `desdeActividad` para editar) está en `creadorX.js` y se prueba aparte. El estado común (probar/guardar/editar/eliminar) lo da el hook `useCreador` y el título/pie salen de `PiezasCreador.jsx`; el almacén es `crearAlmacen({ clave, esValida })` de [src/sitio/almacen.js](src/sitio/almacen.js) (localStorage). Sin servidor, las actividades son por navegador.

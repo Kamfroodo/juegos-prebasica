@@ -1,0 +1,62 @@
+/* Juego "Busca la pareja": una pista arriba y las respuestas abajo; las acertadas desaparecen. */
+.pareja {
+  width: min(100%, 64rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.pantalla:has(.pareja) .volver { font-size: 2rem; }
+
+.pareja-contador { margin: 0; font-size: 1.6rem; font-weight: 800; text-align: center; }
+.pareja-ayuda { margin: 0; min-height: 1.6em; font-size: 1.3rem; font-weight: 700; text-align: center; }
+
+.pareja-pista {
+  position: relative;
+  width: min(100%, 36rem);
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  background: #fff1c9;
+  border: 0.35rem solid var(--tinta);
+  border-radius: 1.5rem;
+  box-shadow: 0 0.5rem 0 rgba(43, 33, 64, 0.35);
+}
+.pareja-pista .pareja-icono { position: absolute; top: 0.6rem; right: 0.6rem; }
+.pareja-icono { font: inherit; font-size: 1.4rem; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; cursor: pointer; }
+
+.pareja-dibujo { display: flex; justify-content: center; gap: 0.2em; font-size: clamp(2.6rem, calc(24vw / var(--cantidad, 1)), 5.5rem); line-height: 1; }
+.pareja-texto { font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+
+.pareja-respuestas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; width: 100%; }
+.pareja-respuesta {
+  font: inherit;
+  min-width: 9rem;
+  min-height: 9rem;
+  max-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.8rem 1rem;
+  color: var(--tinta);
+  background: #d6ebff;
+  border: 0.3rem solid var(--tinta);
+  border-radius: 1.2rem;
+  box-shadow: 0 0.35rem 0 rgba(43, 33, 64, 0.35);
+  cursor: pointer;
+  animation: pareja-entra 0.2s ease-out;
+}
+.pareja-respuesta:hover { filter: brightness(1.06); }
+
+.pareja .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
+.pareja .btn-primario { background: #1f5fbf; color: #fff; }
+
+@keyframes pareja-entra { from { transform: scale(0.95); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pareja-respuesta { animation: none; } }

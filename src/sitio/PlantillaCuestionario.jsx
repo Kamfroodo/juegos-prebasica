@@ -1,9 +1,9 @@
 import PaginaPlantilla from './PaginaPlantilla.jsx';
 
 const PARRAFOS = [
-  'La plantilla Cuestionario es un formato ya preparado con el que los profesores crean actividades de opción múltiple en minutos, los profesores introducen sus preguntas y respuestas y juegan la actividad al momento.',
-  'El mismo contenido se puede convertir en un Juego de concurso, Tarjetas didácticas o una hoja de trabajo imprimible con un clic.',
-  'Los estudiantes no necesitan ninguna app. Sirve para cualquier asignatura, curso y dispositivo.',
+  'Cuestionario es una plantilla lista para usar: escribes tus preguntas, agregas las respuestas posibles, marcas la correcta y tu curso puede jugar de inmediato. Así armas actividades de opción múltiple en pocos minutos.',
+  'Más adelante podrás llevar el mismo contenido a otros formatos, como un juego de concurso, tarjetas didácticas o una hoja de trabajo para imprimir.',
+  'Los niños no instalan nada: se juega directo en el navegador. Sirve para cualquier tema que quieras repasar con tu grupo.',
 ];
 
 export default function PlantillaCuestionario(props) {

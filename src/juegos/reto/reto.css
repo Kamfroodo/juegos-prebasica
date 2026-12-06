@@ -1,0 +1,25 @@
+/* Juego "Reto de preguntas": usa los estilos del cuestionario y suma reloj, comodines y bonificación. */
+.reto .cuestionario-barra { flex-wrap: wrap; }
+.reto-puntos { font-weight: 800; }
+
+.reto-tiempo { display: flex; align-items: center; gap: 1rem; }
+.reto-reloj { font-size: 1.6rem; font-weight: 800; min-width: 6.5rem; }
+.reto-reloj.urgente { color: #c0302f; }
+.reto-barra { flex: 1; height: 1.1rem; background: #fff; border: 2px solid var(--tinta); border-radius: 999px; overflow: hidden; }
+.reto-barra > div { height: 100%; background: #2bb673; transition: width 1s linear; }
+.reto-reloj.urgente + .reto-barra > div { background: #ef5b5b; }
+
+.reto-bonus { margin: 0; text-align: center; font-size: 1.5rem; font-weight: 800; color: #8a4b00; background: #ffe9a8; border: 2px solid var(--tinta); border-radius: 999px; padding: 0.4rem 1rem; }
+
+.cuestionario-opcion.equivocada { background: #b0584f; }
+.reto-pausada .cuestionario-opcion { filter: blur(6px); }
+
+.reto-comodines { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.reto .btn:disabled { opacity: 0.4; cursor: default; }
+.reto .btn-claro { background: #fff; color: var(--tinta); }
+
+.reto-estrellas { font-size: clamp(3.5rem, 9vw, 6rem); letter-spacing: 0.1em; }
+.reto-estrellas span { filter: grayscale(1); opacity: 0.35; }
+.reto-estrellas span.llena { filter: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .reto-barra > div { transition: none; } }

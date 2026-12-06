@@ -1,0 +1,45 @@
+/* Juego "Saca una carta": una carta grande que sale de un mazo barajado. */
+.cartas {
+  width: min(100%, 52rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.pantalla:has(.cartas) .volver { font-size: 2rem; }
+
+.cartas-contador { margin: 0; font-size: 1.6rem; font-weight: 800; text-align: center; }
+
+.cartas-carta {
+  width: 100%;
+  min-height: min(52vh, 24rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 0.35rem solid var(--tinta);
+  border-radius: 1.5rem;
+  box-shadow: 0 0.5rem 0 rgba(43, 33, 64, 0.35);
+  animation: cartas-sale 0.3s ease-out;
+}
+.cartas-dorso { background: repeating-linear-gradient(45deg, #2f7de1 0 1rem, #5a9bf0 1rem 2rem); font-size: clamp(5rem, 14vw, 9rem); animation: none; }
+.cartas-dibujo { display: flex; justify-content: center; gap: 0.2em; font-size: clamp(3rem, calc(40vw / var(--cantidad, 1)), 8rem); line-height: 1; }
+.cartas-texto { font-size: clamp(1.8rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+
+.cartas-pie { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.cartas-icono { font: inherit; font-size: 1.5rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; cursor: pointer; }
+
+.cartas-anteriores { text-align: center; }
+.cartas-anteriores p { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 700; }
+.cartas-anteriores ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.cartas-anteriores li { display: grid; place-items: center; min-width: 3.4rem; min-height: 3.4rem; padding: 0.2rem 0.6rem; font-size: 1.6rem; background: #fff; border: 2px solid var(--tinta); border-radius: 0.7rem; opacity: 0.75; }
+
+.cartas .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
+.cartas .btn-primario { background: #1f5fbf; color: #fff; }
+
+@keyframes cartas-sale { from { transform: translateY(1rem) scale(0.96); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cartas-carta { animation: none; } }

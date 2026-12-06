@@ -218,3 +218,6 @@
 @media (prefers-reduced-motion: reduce) {
   .sitio .btn, .sitio .juego-demo, .sitio .plantilla-activa { transition: none; }
 }
+
+/* Lista desplegable de los formularios (por ejemplo, el tiempo del reto) */
+.sitio .campo select { font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; max-width: 16rem; border: 2px solid var(--tinta); border-radius: 0.7rem; background: #fff; color: var(--tinta); }

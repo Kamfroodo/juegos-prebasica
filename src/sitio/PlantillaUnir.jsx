@@ -1,9 +1,9 @@
 import PaginaPlantilla from './PaginaPlantilla.jsx';
 
 const PARRAFOS = [
-  'Crea juegos para unir en minutos con nuestro creador. Prepara actividades de arrastrar y soltar para cualquier asignatura: vocabulario, idiomas, repaso de matemáticas o conceptos de ciencias. Los estudiantes unen palabras con definiciones, preguntas con respuestas o imágenes con etiquetas.',
-  'Crea tu propio juego para unir sin saber de diseño. Elige tu contenido y ProfeJuega crea al instante una actividad profesional. Perfecto para profesores que quieren preparar menos y enseñar más. Usa actividades ya hechas por miles de profesores o crea juegos para unir en línea desde cero.',
-  'Funciona en cualquier dispositivo: ordenador, tableta o móvil. Los estudiantes reciben respuesta inmediata al unir parejas. Crea ya tu primer juego para unir y compártelo con tu clase en minutos.',
+  'Arma tus propios juegos para unir en pocos minutos. Prepara actividades de arrastrar y soltar para lo que estés trabajando: vocabulario, números, formas, colores o ciencias. Los niños emparejan palabras con sus significados, preguntas con respuestas o dibujos con sus nombres.',
+  'No necesitas saber de diseño. Escribe tu contenido y ProfeJuega lo convierte al instante en una actividad lista para jugar. Pensado para docentes que quieren dedicar menos tiempo a preparar y más a enseñar. Empieza desde cero o parte de un ejemplo para adaptarlo.',
+  'Cada pareja bien unida recibe respuesta al momento, y los errores no se castigan: el niño simplemente lo intenta otra vez. Crea tu primer juego para unir y pruébalo con tu curso hoy mismo.',
 ];
 
 export default function PlantillaUnir(props) {

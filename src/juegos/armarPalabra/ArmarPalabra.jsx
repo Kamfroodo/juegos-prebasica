@@ -6,10 +6,11 @@ import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
 import { useColocacion } from '../../hooks/useColocacion.js';
 import Pieza from '../../components/Pieza.jsx';
 import Destino from '../../components/Destino.jsx';
-import { crearRonda, colocar, estaCompleta } from './logica.js';
+import { crearRonda, colocar, estaCompleta, ESPACIO } from './logica.js';
 
 export default function ArmarPalabra({ palabras = PALABRAS }) {
-  const [orden] = useState(() => barajar(palabras));
+  // Se ignoran las entradas sin palabra, para que un contenido mal escrito no rompa el juego.
+  const [orden] = useState(() => barajar(palabras.filter((p) => typeof p?.palabra === 'string' && p.palabra.trim() !== '')));
   const [indice, setIndice] = useState(0);
   const [ronda, setRonda] = useState(() => (orden.length ? crearRonda(orden[0].palabra) : null));
   const actual = orden.length ? orden[indice % orden.length] : null;
@@ -46,22 +47,28 @@ export default function ArmarPalabra({ palabras = PALABRAS }) {
 
   return (
     <>
-      <div className="zona-dibujo" role="img" aria-label="Dibujo">
-        {actual.dibujo}
-      </div>
+      {actual.dibujo && (
+        <div className="zona-dibujo" role="img" aria-label="Dibujo">
+          {actual.dibujo}
+        </div>
+      )}
 
       <div className="fila">
-        {ronda.casillas.map((id, i) => (
-          <Destino
-            key={i}
-            id={i}
-            onSoltar={soltar}
-            className={`letra ${id !== null ? 'llena' : ''}`}
-            aria-label={`Casilla ${i + 1}`}
-          >
-            {id !== null ? letraDe(id) : ''}
-          </Destino>
-        ))}
+        {ronda.casillas.map((id, i) =>
+          id === ESPACIO ? (
+            <span key={i} className="letra-espacio" aria-hidden="true" />
+          ) : (
+            <Destino
+              key={i}
+              id={i}
+              onSoltar={soltar}
+              className={`letra ${id !== null ? 'llena' : ''}`}
+              aria-label={`Casilla ${ronda.casillas.slice(0, i).filter((c) => c !== ESPACIO).length + 1}`}
+            >
+              {id !== null ? letraDe(id) : ''}
+            </Destino>
+          ),
+        )}
       </div>
 
       {completa ? (
