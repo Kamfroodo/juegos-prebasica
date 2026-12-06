@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { BENEFICIOS, PLANTILLAS } from './plantillas.js';
+
+// Video de la portada: corre solo, en bucle y sin sonido (como un GIF, pero mucho más liviano).
+const VIDEO_PORTADA = `${import.meta.env.BASE_URL}videos/${encodeURIComponent('video portada.mp4')}`;
 
 // Portada para docentes. "juegos" son los juegos ya programados; "onJugar" abre uno.
 export default function Inicio({ juegos, onJugar, onIr }) {
+  const [portadaFalla, setPortadaFalla] = useState(false);
   const existe = (id) => juegos.some((j) => j.id === id);
   const listas = PLANTILLAS.filter((p) => p.pagina);
 
@@ -9,10 +14,8 @@ export default function Inicio({ juegos, onJugar, onIr }) {
     <>
       <section className="hero">
         <div>
-          <h1>
-            <span>¡Tu clase, jugando!</span>
-            Crea juegos que tus niños no quieren dejar
-          </h1>
+          <h1><span>¡Tu clase, jugando!</span></h1>
+          <p className="hero-lema">Crea juegos que tus niños no quieren dejar</p>
           <p className="hero-texto">
             Escribe lo que quieres enseñar, elige una plantilla y en minutos tu curso ya está jugando y aprendiendo.
             Muy pronto la IA también te ayudará con las ideas. Menos tiempo planificando, más tiempo con tus niños.
@@ -26,16 +29,22 @@ export default function Inicio({ juegos, onJugar, onIr }) {
             </button>
           </div>
         </div>
-        <ul className="hero-visual" aria-label="Plantillas destacadas">
-          {PLANTILLAS.filter((p) => p.pagina).slice(0, 4).map((p) => (
-            <li key={p.id}>
-              <button type="button" className="hero-ficha" onClick={() => onIr(p.pagina)}>
-                <span className="hero-ficha-icono" aria-hidden="true">{p.icono}</span>
-                <span className="hero-ficha-nombre">{p.nombre}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {!portadaFalla && (
+          <div className="hero-visual" aria-hidden="true">
+            <video
+              className="hero-video"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              tabIndex={-1}
+              onError={() => setPortadaFalla(true)}
+            >
+              <source src={VIDEO_PORTADA} type="video/mp4" onError={() => setPortadaFalla(true)} />
+            </video>
+          </div>
+        )}
       </section>
 
       <section className="seccion" aria-labelledby="t-juegos">

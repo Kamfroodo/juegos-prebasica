@@ -96,35 +96,12 @@
   box-shadow: var(--sombra);
   transform: rotate(-1.5deg);
 }
-.sitio .hero-texto { margin: 0.9rem 0 1rem; max-width: 34rem; font-size: 1.1rem; color: var(--tinta); }
+.sitio .hero-lema { margin: 1rem 0 0; font: 800 clamp(1.4rem, 2.6vw, 2rem)/1.15 'Jost', sans-serif; color: var(--tinta); }
+.sitio .hero-texto { margin: 0.6rem 0 1rem; max-width: 34rem; font-size: 1.1rem; color: var(--tinta); }
 .sitio .hero-botones { justify-content: flex-start; }
 
-.hero-visual { list-style: none; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0.5rem; }
-.hero-visual li { margin: 0; }
-.hero-ficha {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: 100%;
-  padding: 0.9rem 0.6rem;
-  border: var(--trazo);
-  border-radius: 1.2rem;
-  box-shadow: var(--sombra);
-  font-family: inherit;
-  color: var(--tinta);
-  cursor: pointer;
-  transition: transform 0.12s, box-shadow 0.12s;
-}
-.hero-ficha-icono { font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; }
-.hero-ficha-nombre { font: 800 1.05rem/1.15 'Jost', sans-serif; text-align: center; }
-.hero-visual li:nth-child(1) .hero-ficha { background: #fff; transform: rotate(-3deg); }
-.hero-visual li:nth-child(2) .hero-ficha { background: var(--coral); transform: rotate(2.5deg); }
-.hero-visual li:nth-child(3) .hero-ficha { background: var(--menta); transform: rotate(2deg); }
-.hero-visual li:nth-child(4) .hero-ficha { background: var(--cielo); transform: rotate(-2.5deg); }
-.hero-ficha:hover { transform: translate(-2px, -2px) rotate(0deg) !important; box-shadow: 7px 7px 0 var(--tinta); }
-.hero-ficha:active { transform: translate(3px, 3px) !important; box-shadow: 0 0 0 var(--tinta); }
+.hero-visual { padding: 0.5rem; }
+.hero-video { display: block; width: 100%; height: auto; border: var(--trazo); border-radius: 1.4rem; box-shadow: var(--sombra); background: #fff; transform: rotate(1.5deg); }
 
 /* Cifras: cuatro pegatinas de colores bajo la portada */
 
