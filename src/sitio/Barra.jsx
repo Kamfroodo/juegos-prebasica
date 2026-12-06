@@ -28,8 +28,8 @@ export default function Barra({ vista, onIr }) {
         ))}
       </nav>
       <div className="barra-cuenta">
-        {boton('registro', 'Registro', 'enlace')}
-        {boton('login', 'Iniciar sesión', 'btn btn-primario')}
+        {boton('login', 'Iniciar sesión', 'enlace')}
+        {boton('registro', 'Registro', 'btn btn-primario')}
       </div>
     </header>
   );
