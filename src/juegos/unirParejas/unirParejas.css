@@ -1,0 +1,119 @@
+/* Juego "Unir parejas con siluetas". Usa las piezas compartidas (.pieza, .destino) con tamaños propios. */
+.parejas {
+  width: min(100%, 74rem);
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  position: relative;
+}
+/* El botón 🏠 queda más chico en este juego para no tapar el contenido. */
+.pantalla:has(.parejas) .volver { font-size: 2rem; }
+
+.parejas-barra { display: flex; justify-content: center; align-items: center; gap: 2rem; font-size: 1.6rem; font-weight: 700; }
+.parejas-rondas { display: flex; align-items: center; gap: 0.75rem; }
+.parejas-flecha {
+  font: inherit;
+  font-size: 1.4rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--tinta);
+  padding: 0.3rem 0.6rem;
+}
+.parejas-flecha:disabled { opacity: 0.3; cursor: default; }
+
+.parejas-banco {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 7.5rem;
+  padding: 0.6rem;
+  background: #fff;
+  border: 2px solid #c9c2d8;
+  border-radius: 0.8rem;
+}
+
+.parejas .parejas-pieza,
+.parejas .parejas-casilla,
+.parejas .silueta {
+  width: clamp(4.2rem, 8vw, 7rem);
+  height: clamp(4.2rem, 8vw, 7rem);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  border-radius: 0.6rem;
+}
+.parejas .parejas-pieza { border: 0.4rem solid; background: #fff; }
+
+.parejas-casillas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem 1.5rem; }
+.parejas-par { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+
+.parejas .parejas-casilla { position: relative; border: 2px solid #8c84a0; border-style: solid; background: #fff; box-shadow: none; }
+.parejas .parejas-casilla.puesta { border-color: var(--azul-fuerte, #1f5fbf); }
+.parejas .parejas-casilla.correcta { border: 0.3rem solid #1f8a4c; background: #e3f6ea; cursor: default; }
+.parejas .parejas-casilla.incorrecta { border: 0.3rem solid #c0302f; background: #fde8e8; }
+.parejas-marca {
+  position: absolute;
+  right: -0.5rem;
+  top: -0.7rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 50%;
+}
+.correcta .parejas-marca { background: #1f8a4c; }
+.incorrecta .parejas-marca { background: #c0302f; }
+
+/* La silueta es el mismo emoji pintado de negro. */
+.parejas .silueta { display: grid; place-items: center; filter: brightness(0); user-select: none; }
+
+.parejas-estado { min-height: 1.6em; text-align: center; font-size: 1.15rem; font-weight: 700; margin: 0; }
+.parejas-pie { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.parejas-extras { display: flex; gap: 0.5rem; }
+.parejas-icono {
+  font: inherit;
+  font-size: 1.6rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  border: 2px solid var(--tinta);
+  background: #fff;
+  cursor: pointer;
+}
+.parejas-icono:disabled { opacity: 0.35; cursor: default; }
+
+/* Los botones de la barra del sitio usan tamaños de lectura, no de proyector. */
+.parejas .btn { font-family: inherit; font-size: 1.15rem; padding: 0.8rem 1.6rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); }
+.parejas .btn:disabled { opacity: 0.4; cursor: default; }
+.parejas .btn-primario { background: #1f5fbf; color: #fff; }
+.parejas .btn-claro { background: #fff; color: var(--tinta); }
+
+.parejas-tablero.pausado { visibility: hidden; }
+.parejas-pausa {
+  position: absolute;
+  inset: 3rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.parejas-pausa p { margin: 0; }
+
+@media (max-width: 52rem) {
+  .parejas-casillas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 34rem) {
+  .parejas-casillas { grid-template-columns: minmax(0, 1fr); }
+  .parejas-pie { flex-wrap: wrap; justify-content: center; }
+}

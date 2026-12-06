@@ -1,0 +1,129 @@
+/* Pensado para proyector: elementos grandes, colores vivos y alto contraste. Sin fuentes externas. */
+:root {
+  --fondo: #fff4d6;
+  --tinta: #2b2140;
+  --azul: #2f7de1;
+  --verde: #2bb673;
+  --rojo: #ef5b5b;
+  --amarillo: #ffc83d;
+  --morado: #8e5bd6;
+  --tam-texto: clamp(2.5rem, 7vw, 6rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+.pantalla {
+  min-height: 100vh;
+  padding: 2vmin;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vmin;
+}
+
+/* Menú */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3vmin;
+  align-content: center;
+  justify-items: stretch;
+}
+.boton-menu { min-height: 38vh; }
+.boton-menu:nth-child(1) { background: var(--azul); }
+.boton-menu:nth-child(2) { background: var(--verde); }
+.boton-menu:nth-child(3) { background: var(--amarillo); }
+.boton-menu:nth-child(4) { background: var(--morado); }
+.dibujo-menu { font-size: clamp(5rem, 16vw, 12rem); line-height: 1; }
+
+/* Botones y piezas grandes (mínimo 90 px) */
+.boton-grande,
+.pieza,
+.destino {
+  min-width: 90px;
+  min-height: 90px;
+  font-family: inherit;
+  font-size: var(--tam-texto);
+  border-radius: 2.5vmin;
+  border: 0.6vmin solid var(--tinta);
+  color: var(--tinta);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1vmin 2vmin;
+  cursor: pointer;
+  box-shadow: 0 0.8vmin 0 rgba(43, 33, 64, 0.35);
+}
+.boton-grande:hover,
+.pieza:hover,
+.destino:hover { filter: brightness(1.06); }
+
+.volver {
+  position: fixed;
+  top: 1.5vmin;
+  left: 1.5vmin;
+  z-index: 10;
+  background: #fff;
+}
+
+.pieza { cursor: grab; background: #d6ebff; }
+.pieza:active { cursor: grabbing; }
+.pieza.seleccionada {
+  outline: 1vmin solid var(--azul);
+  transform: scale(1.12);
+}
+.pieza[aria-disabled='true'] { opacity: 0.45; cursor: default; box-shadow: none; }
+.pieza-hueco { min-width: 90px; min-height: 90px; }
+
+.destino { border-style: dashed; background: rgba(255, 255, 255, 0.7); }
+.destino.llena { border-style: solid; background: var(--verde); }
+.destino[data-unida='true'] { border-style: solid; background: var(--verde); }
+
+/* Zonas de juego */
+.zona-dibujo { font-size: clamp(5rem, 15vw, 11rem); line-height: 1; }
+.fila { display: flex; flex-wrap: wrap; gap: 2.5vmin; justify-content: center; align-items: center; }
+.letra { text-transform: uppercase; font-weight: 700; }
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vmin;
+  align-items: start;
+}
+.columna { display: flex; flex-direction: column; gap: 2.5vmin; align-items: stretch; }
+.columna .pieza, .columna .destino { justify-content: center; }
+.palabra-grande { text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Agrupar */
+.cajas { display: flex; gap: 4vmin; justify-content: center; flex-wrap: wrap; }
+.caja { min-width: 28vw; min-height: 24vh; flex-direction: column; flex-wrap: wrap; align-content: center; font-size: clamp(2rem, 5vw, 4rem); gap: 0.5vmin; }
+.caja-titulo { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.cantidad { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 700; color: var(--morado); line-height: 1; }
+
+/* Sumas */
+.operacion { display: flex; align-items: center; gap: 3vmin; flex-wrap: wrap; justify-content: center; font-size: clamp(3rem, 8vw, 6rem); }
+.grupo-dibujos { font-size: clamp(2.5rem, 6vw, 4.5rem); display: flex; flex-wrap: wrap; justify-content: center; max-width: 36vw; line-height: 1.1; }
+.opciones { display: flex; gap: 4vmin; }
+.opcion { min-width: 18vw; font-weight: 700; background: var(--azul); color: #fff; }
+.opcion.fallo { opacity: 0.35; }
+.opcion.acierto { background: var(--verde); }
+
+/* Avisos y celebración */
+.aviso { font-size: clamp(1.5rem, 3vw, 2.5rem); background: #fff; padding: 3vmin; border-radius: 2vmin; max-width: 80vw; text-align: center; }
+.celebracion { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; animation: saltito 0.7s ease-in-out infinite alternate; }
+.siguiente { background: var(--verde); }
+
+@keyframes saltito {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-2vmin) scale(1.08); }
+}

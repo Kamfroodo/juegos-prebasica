@@ -1,0 +1,115 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import App from './App.jsx';
+
+
+const juegos = [
+  { id: 'a', titulo: 'Juego A', dibujo: '🅰️', Componente: () => <p>contenido del juego A</p> },
+  { id: 'b', titulo: 'Juego B', dibujo: '🅱️', Componente: () => <p>contenido del juego B</p> },
+];
+
+describe('App', () => {
+  it('muestra un botón por juego', () => {
+    render(<App juegos={juegos} />);
+    expect(screen.getByLabelText('Juego A')).toBeTruthy();
+    expect(screen.getByLabelText('Juego B')).toBeTruthy();
+  });
+
+  it('al hacer clic muestra el juego', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByLabelText('Juego A'));
+    expect(screen.getByText('contenido del juego A')).toBeTruthy();
+  });
+
+  it('Volver regresa al menú', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByLabelText('Juego B'));
+    fireEvent.click(screen.getByLabelText('Volver'));
+    expect(screen.getByLabelText('Juego A')).toBeTruthy();
+    expect(screen.getByLabelText('Juego B')).toBeTruthy();
+  });
+
+  it('la barra tiene las cinco secciones', () => {
+    render(<App juegos={juegos} />);
+    for (const texto of ['Inicio', 'Funciones', 'Planes', 'Registro', 'Iniciar sesión']) {
+      expect(screen.getByRole('button', { name: texto })).toBeTruthy();
+    }
+  });
+
+  it('los demos de juegos van arriba de "Todo lo que necesitas para planificar"', () => {
+    render(<App juegos={juegos} />);
+    const demos = screen.getByRole('heading', { name: 'Pruébalo ahora con tu clase' });
+    const beneficios = screen.getByRole('heading', { name: 'Todo lo que necesitas para planificar' });
+    expect(demos.compareDocumentPosition(beneficios) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('"Creador de juegos para unir" abre su página y "Crear plantilla" abre el creador', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: /Creador de juegos para unir/ }));
+    expect(screen.getByRole('heading', { name: 'Creador de juegos para unir' })).toBeTruthy();
+    expect(screen.getByText(/Crea juegos para unir en minutos/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Crear plantilla' }));
+    expect(screen.getByRole('heading', { name: 'Crea tu juego para unir' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '← Volver a la plantilla' }));
+    fireEvent.click(screen.getByRole('button', { name: '← Volver al inicio' }));
+    expect(screen.getByLabelText('Juego A')).toBeTruthy();
+  });
+
+  it('probar el juego desde el creador y volver conserva lo escrito', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: /Creador de juegos para unir/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Crear plantilla' }));
+    fireEvent.change(screen.getByLabelText('Dibujo 1, ronda 1'), { target: { value: '🐱' } });
+    fireEvent.change(screen.getByLabelText('Nombre 1, ronda 1'), { target: { value: 'gato' } });
+    fireEvent.change(screen.getByLabelText('Dibujo 2, ronda 1'), { target: { value: '🐶' } });
+    fireEvent.change(screen.getByLabelText('Nombre 2, ronda 1'), { target: { value: 'perro' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Probar el juego' }));
+    expect(screen.getByRole('button', { name: 'Enviar respuestas' })).toBeTruthy();
+    expect(screen.getByLabelText('Silueta de gato')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Volver'));
+    expect(screen.getByRole('heading', { name: 'Crea tu juego para unir' })).toBeTruthy();
+    expect(screen.getByLabelText('Nombre 2, ronda 1').value).toBe('perro');
+  });
+
+  it('"Probar un ejemplo" abre el juego de unir parejas y 🏠 regresa a la página de la plantilla', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: /Creador de juegos para unir/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Probar un ejemplo' }));
+    expect(screen.getByRole('button', { name: 'Enviar respuestas' })).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Volver'));
+    expect(screen.getByRole('heading', { name: 'Creador de juegos para unir' })).toBeTruthy();
+  });
+
+  it('Funciones muestra sus seis apartados', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Funciones' }));
+    for (const titulo of [
+      'Interactivas e imprimibles',
+      'Crear mediante plantillas',
+      'Cambio de plantilla',
+      'Editar cualquier actividad',
+      'Estilos y opciones visuales',
+      'Tareas para alumnos',
+    ]) {
+      expect(screen.getByRole('heading', { name: titulo })).toBeTruthy();
+    }
+  });
+
+  it('Planes muestra Básico, Estándar y Pro con sus precios', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Planes' }));
+    for (const nombre of ['Básico', 'Estándar', 'Pro']) {
+      expect(screen.getByRole('heading', { name: nombre })).toBeTruthy();
+    }
+    expect(screen.getByText('$4.000')).toBeTruthy();
+    expect(screen.getByText('$5.000')).toBeTruthy();
+  });
+
+  it('cada sección de la barra se abre y Inicio regresa a la portada', () => {
+    render(<App juegos={juegos} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+    expect(screen.getByRole('heading', { name: 'Inicia sesión' })).toBeTruthy();
+    expect(screen.queryByLabelText('Juego A')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Inicio' }));
+    expect(screen.getByLabelText('Juego A')).toBeTruthy();
+  });
+});
