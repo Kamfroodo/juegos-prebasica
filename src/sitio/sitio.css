@@ -414,3 +414,13 @@
 .creador-correcta input { width: 1.5rem; height: 1.5rem; accent-color: #1f8a4c; cursor: pointer; }
 .creador-quitar:disabled { opacity: 0.35; cursor: default; }
 .creador-quitar:disabled:hover { background: #fff; }
+
+/* Enlace para saltar la barra: solo aparece al enfocarlo con el teclado */
+.saltar { position: absolute; left: 0.5rem; top: -4rem; z-index: 30; padding: 0.6rem 1rem; background: #fff; color: var(--azul-fuerte); font-weight: 700; border-radius: 0.5rem; }
+.saltar:focus { top: 0.5rem; }
+.sitio main:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sitio *, .sitio *::before, .sitio *::after { transition: none !important; animation: none !important; }
+  .plantilla-activa:hover { transform: none; }
+}

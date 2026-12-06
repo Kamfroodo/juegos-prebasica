@@ -1,3 +1,5 @@
+import { esEmoji } from './emoji.js';
+
 // Lógica del creador de juegos para unir (sin pantalla, para poder probarla).
 // Un "borrador" es lo que la docente está escribiendo: { id, titulo, rondas: [{ filas: [{ clave, dibujo, nombre }] }] }.
 // Al jugar o guardar se convierte a rondas del juego: [{ items: [{ id, dibujo }] }].
@@ -43,18 +45,6 @@ export const agregarRonda = (b) => ({ ...b, rondas: [...b.rondas, { filas: [fila
 
 // Siempre queda al menos una ronda.
 export const quitarRonda = (b, r) => (b.rondas.length <= 1 ? b : { ...b, rondas: b.rondas.filter((_, i) => i !== r) });
-
-// ¿El texto es exactamente un dibujo (emoji)? Se aceptan emojis compuestos (🧑‍🏫, 👍🏽, 🏳️‍🌈).
-export function esEmoji(texto) {
-  const t = texto.trim();
-  if (!t) return false;
-  if (!/^[\p{Extended_Pictographic}\p{Emoji_Modifier}‍️]+$/u.test(t)) return false;
-  if (!/\p{Extended_Pictographic}/u.test(t)) return false;
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    return [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(t)].length === 1;
-  }
-  return true;
-}
 
 const filaEscrita = (f) => f.dibujo.trim() !== '' || f.nombre.trim() !== '';
 const idDe = (f) => f.nombre.trim().toLowerCase();

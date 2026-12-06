@@ -127,3 +127,8 @@ body {
   from { transform: translateY(0) scale(1); }
   to { transform: translateY(-2vmin) scale(1.08); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .celebracion { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

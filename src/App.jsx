@@ -39,8 +39,9 @@ export default function App({ juegos = JUEGOS }) {
     <>
       {/* El sitio queda montado (solo oculto) mientras se juega, para no perder lo que la docente estaba escribiendo. */}
       <div className="sitio" hidden={Boolean(Componente)}>
+        <a className="saltar" href="#contenido">Saltar al contenido</a>
         <Barra vista={vista} onIr={setVista} />
-        <main>
+        <main id="contenido" tabIndex={-1}>
           {Seccion ? (
             <Seccion onIr={setVista} onJugar={(id, props) => setJugando({ id, props })} />
           ) : (

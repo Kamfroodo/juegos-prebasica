@@ -1,7 +1,8 @@
 import {
   borradorVacio, desdeActividad, cambiarTitulo, agregarFila, quitarFila, cambiarFila,
-  agregarRonda, quitarRonda, esEmoji, validar, aRondas, MAX_POR_RONDA,
+  agregarRonda, quitarRonda, validar, aRondas, MAX_POR_RONDA,
 } from './creadorUnir.js';
+import { esEmoji } from './emoji.js';
 
 // Borrador con las dos primeras filas de la ronda 1 escritas.
 const conPares = (pares, titulo = 'Animales') => {

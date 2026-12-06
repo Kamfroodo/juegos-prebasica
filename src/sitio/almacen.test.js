@@ -1,4 +1,6 @@
-import { cargarActividades, guardarActividad, eliminarActividad, almacenCuestionario } from './almacen.js';
+import { almacenUnir, almacenCuestionario } from './almacen.js';
+
+const { cargar: cargarActividades, guardar: guardarActividad, eliminar: eliminarActividad } = almacenUnir;
 
 const falso = () => {
   const datos = new Map();

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { PALETA } from './paletaEmojis.js';
-import Guardadas from './Guardadas.jsx';
-import { cargarActividades, guardarActividad, eliminarActividad } from './almacen.js';
+import { useCreador } from './useCreador.js';
+import { AvisoErrores, CampoTitulo, PieCreador } from './PiezasCreador.jsx';
+import { almacenUnir } from './almacen.js';
 import {
   MAX_POR_RONDA,
   borradorVacio,
@@ -19,17 +20,18 @@ import {
 // Creador del juego para unir: la docente escribe pares de dibujo + nombre, por rondas.
 // Puede probarlo, guardarlo en este navegador y volver a abrirlo.
 export default function CreadorUnir({ onIr, onJugar }) {
-  const [borrador, setBorrador] = useState(borradorVacio);
-  const [intento, setIntento] = useState(null); // null | 'guardar' | 'probar': desde ahí se muestran los errores
   const [activa, setActiva] = useState(null); // fila donde se pone el dibujo de la paleta: { r, clave }
-  const [guardadas, setGuardadas] = useState(() => cargarActividades());
-  const [aviso, setAviso] = useState('');
-
-  const errores = intento ? validar(borrador, { exigirTitulo: intento === 'guardar' }) : null;
-  const cambiar = (nuevo) => {
-    setBorrador(nuevo);
-    setAviso('');
-  };
+  const creador = useCreador({
+    almacen: almacenUnir,
+    borradorVacio,
+    desdeActividad,
+    validar,
+    datosDelJuego: (b) => ({ rondas: aRondas(b) }),
+    juegoId: 'unir-parejas',
+    onJugar,
+    alReiniciar: () => setActiva(null),
+  });
+  const { borrador, errores, cambiar, setAviso } = creador;
 
   // Fila que recibe el dibujo de la paleta: la última donde se escribió o, si no hay, la primera sin dibujo.
   const objetivo = () => {
@@ -55,47 +57,6 @@ export default function CreadorUnir({ onIr, onJugar }) {
     }));
   };
 
-  const probar = () => {
-    setIntento('probar');
-    if (validar(borrador, { exigirTitulo: false }).hayErrores) return;
-    onJugar('unir-parejas', { rondas: aRondas(borrador) });
-  };
-
-  const guardar = () => {
-    setIntento('guardar');
-    if (validar(borrador, { exigirTitulo: true }).hayErrores) return;
-    const res = guardarActividad({ id: borrador.id, titulo: borrador.titulo, rondas: aRondas(borrador) });
-    if (!res.ok) {
-      setAviso('No se pudo guardar en este navegador. Prueba con otra ventana que no sea privada.');
-      return;
-    }
-    setGuardadas(res.lista);
-    setBorrador((b) => ({ ...b, id: res.actividad.id }));
-    setAviso('Actividad guardada.');
-  };
-
-  const nueva = () => {
-    setBorrador(borradorVacio());
-    setIntento(null);
-    setActiva(null);
-    setAviso('');
-  };
-
-  const editar = (actividad) => {
-    setBorrador(desdeActividad(actividad));
-    setIntento(null);
-    setActiva(null);
-    setAviso(`Editando "${actividad.titulo}".`);
-    window.scrollTo?.(0, 0);
-  };
-
-  const eliminar = (id) => {
-    const res = eliminarActividad(id);
-    setGuardadas(res.lista);
-    if (borrador.id === id) setBorrador((b) => ({ ...b, id: null }));
-    setAviso(res.ok ? 'Actividad eliminada.' : 'No se pudo eliminar en este navegador.');
-  };
-
   return (
     <section className="seccion creador">
       <button type="button" className="enlace-texto volver-plantillas" onClick={() => onIr('plantilla-unir')}>
@@ -108,23 +69,13 @@ export default function CreadorUnir({ onIr, onJugar }) {
         casilla de su silueta.
       </p>
 
-      {errores?.hayErrores && (
-        <p className="aviso-form aviso-error" role="alert">Revisa los campos marcados en rojo.</p>
-      )}
-
-      <div className="campo">
-        <label htmlFor="creador-titulo">Nombre de la actividad</label>
-        <input
-          id="creador-titulo"
-          type="text"
-          maxLength={60}
-          value={borrador.titulo}
-          onChange={(e) => cambiar(cambiarTitulo(borrador, e.target.value))}
-          aria-invalid={errores?.titulo ? 'true' : undefined}
-          aria-describedby={errores?.titulo ? 'creador-titulo-error' : undefined}
-        />
-        {errores?.titulo && <p id="creador-titulo-error" className="campo-error">{errores.titulo}</p>}
-      </div>
+      <AvisoErrores errores={errores} />
+      <CampoTitulo
+        id="creador-titulo"
+        valor={borrador.titulo}
+        error={errores?.titulo}
+        onCambiar={(t) => cambiar(cambiarTitulo(borrador, t))}
+      />
 
       {borrador.rondas.map((ronda, r) => (
         <fieldset key={r} className="creador-ronda">
@@ -145,8 +96,9 @@ export default function CreadorUnir({ onIr, onJugar }) {
                     onFocus={alEnfocar}
                     onChange={(ev) => cambiar(cambiarFila(borrador, r, fila.clave, { dibujo: ev.target.value }))}
                     aria-invalid={e?.dibujo ? 'true' : undefined}
+                    aria-describedby={e?.dibujo ? `${fila.clave}-dibujo-error` : undefined}
                   />
-                  {e?.dibujo && <p className="campo-error">{e.dibujo}</p>}
+                  {e?.dibujo && <p id={`${fila.clave}-dibujo-error`} className="campo-error">{e.dibujo}</p>}
                 </div>
                 <div className="creador-celda">
                   <input
@@ -157,8 +109,9 @@ export default function CreadorUnir({ onIr, onJugar }) {
                     onFocus={alEnfocar}
                     onChange={(ev) => cambiar(cambiarFila(borrador, r, fila.clave, { nombre: ev.target.value }))}
                     aria-invalid={e?.nombre ? 'true' : undefined}
+                    aria-describedby={e?.nombre ? `${fila.clave}-nombre-error` : undefined}
                   />
-                  {e?.nombre && <p className="campo-error">{e.nombre}</p>}
+                  {e?.nombre && <p id={`${fila.clave}-nombre-error`} className="campo-error">{e.nombre}</p>}
                 </div>
                 <button
                   type="button"
@@ -216,21 +169,9 @@ export default function CreadorUnir({ onIr, onJugar }) {
         </div>
       </div>
 
-      <div className="creador-pie">
-        <button type="button" className="btn btn-claro btn-grande" onClick={probar}>Probar el juego</button>
-        <button type="button" className="btn btn-primario btn-grande" onClick={guardar}>Guardar actividad</button>
-        {borrador.id && (
-          <button type="button" className="enlace-texto" onClick={nueva}>Empezar una actividad nueva</button>
-        )}
-      </div>
-      {aviso && <p className="aviso-form" role="status">{aviso}</p>}
-
-      <Guardadas
-        actividades={guardadas}
+      <PieCreador
+        creador={creador}
         detalle={(a) => `${a.rondas.length} ${a.rondas.length === 1 ? 'ronda' : 'rondas'}`}
-        onJugar={(a) => onJugar('unir-parejas', { rondas: a.rondas })}
-        onEditar={editar}
-        onEliminar={eliminar}
       />
     </section>
   );

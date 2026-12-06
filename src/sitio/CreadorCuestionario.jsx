@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import Guardadas from './Guardadas.jsx';
+import { useCreador } from './useCreador.js';
+import { AvisoErrores, CampoTitulo, PieCreador } from './PiezasCreador.jsx';
 import { almacenCuestionario } from './almacen.js';
 import {
   MAX_OPCIONES,
@@ -21,55 +21,16 @@ import {
 // Creador del cuestionario: la docente escribe preguntas con sus respuestas y marca la correcta.
 // Puede probarlo, guardarlo en este navegador y volver a abrirlo.
 export default function CreadorCuestionario({ onIr, onJugar }) {
-  const [borrador, setBorrador] = useState(borradorVacio);
-  const [intento, setIntento] = useState(null); // null | 'guardar' | 'probar': desde ahí se muestran los errores
-  const [guardadas, setGuardadas] = useState(() => almacenCuestionario.cargar());
-  const [aviso, setAviso] = useState('');
-
-  const errores = intento ? validar(borrador, { exigirTitulo: intento === 'guardar' }) : null;
-  const cambiar = (nuevo) => {
-    setBorrador(nuevo);
-    setAviso('');
-  };
-
-  const probar = () => {
-    setIntento('probar');
-    if (validar(borrador, { exigirTitulo: false }).hayErrores) return;
-    onJugar('cuestionario', { preguntas: aPreguntas(borrador) });
-  };
-
-  const guardar = () => {
-    setIntento('guardar');
-    if (validar(borrador, { exigirTitulo: true }).hayErrores) return;
-    const res = almacenCuestionario.guardar({ id: borrador.id, titulo: borrador.titulo, preguntas: aPreguntas(borrador) });
-    if (!res.ok) {
-      setAviso('No se pudo guardar en este navegador. Prueba con otra ventana que no sea privada.');
-      return;
-    }
-    setGuardadas(res.lista);
-    setBorrador((b) => ({ ...b, id: res.actividad.id }));
-    setAviso('Actividad guardada.');
-  };
-
-  const nueva = () => {
-    setBorrador(borradorVacio());
-    setIntento(null);
-    setAviso('');
-  };
-
-  const editar = (actividad) => {
-    setBorrador(desdeActividad(actividad));
-    setIntento(null);
-    setAviso(`Editando "${actividad.titulo}".`);
-    window.scrollTo?.(0, 0);
-  };
-
-  const eliminar = (id) => {
-    const res = almacenCuestionario.eliminar(id);
-    setGuardadas(res.lista);
-    if (borrador.id === id) setBorrador((b) => ({ ...b, id: null }));
-    setAviso(res.ok ? 'Actividad eliminada.' : 'No se pudo eliminar en este navegador.');
-  };
+  const creador = useCreador({
+    almacen: almacenCuestionario,
+    borradorVacio,
+    desdeActividad,
+    validar,
+    datosDelJuego: (b) => ({ preguntas: aPreguntas(b) }),
+    juegoId: 'cuestionario',
+    onJugar,
+  });
+  const { borrador, errores, cambiar } = creador;
 
   return (
     <section className="seccion creador">
@@ -83,23 +44,13 @@ export default function CreadorCuestionario({ onIr, onJugar }) {
         correcta para continuar.
       </p>
 
-      {errores?.hayErrores && (
-        <p className="aviso-form aviso-error" role="alert">Revisa los campos marcados en rojo.</p>
-      )}
-
-      <div className="campo">
-        <label htmlFor="cuestionario-titulo">Nombre de la actividad</label>
-        <input
-          id="cuestionario-titulo"
-          type="text"
-          maxLength={60}
-          value={borrador.titulo}
-          onChange={(e) => cambiar(cambiarTitulo(borrador, e.target.value))}
-          aria-invalid={errores?.titulo ? 'true' : undefined}
-          aria-describedby={errores?.titulo ? 'cuestionario-titulo-error' : undefined}
-        />
-        {errores?.titulo && <p id="cuestionario-titulo-error" className="campo-error">{errores.titulo}</p>}
-      </div>
+      <AvisoErrores errores={errores} />
+      <CampoTitulo
+        id="cuestionario-titulo"
+        valor={borrador.titulo}
+        error={errores?.titulo}
+        onCambiar={(t) => cambiar(cambiarTitulo(borrador, t))}
+      />
 
       {errores?.general && <p className="campo-error">{errores.general}</p>}
 
@@ -120,8 +71,9 @@ export default function CreadorCuestionario({ onIr, onJugar }) {
                   value={p.dibujo}
                   onChange={(ev) => cambiar(cambiarPreguntaTexto(borrador, p.clave, { dibujo: ev.target.value }))}
                   aria-invalid={e?.dibujo ? 'true' : undefined}
+                  aria-describedby={e?.dibujo ? `${p.clave}-dibujo-error` : undefined}
                 />
-                {e?.dibujo && <p className="campo-error">{e.dibujo}</p>}
+                {e?.dibujo && <p id={`${p.clave}-dibujo-error`} className="campo-error">{e.dibujo}</p>}
               </div>
               <div className="creador-celda">
                 <input
@@ -131,8 +83,9 @@ export default function CreadorCuestionario({ onIr, onJugar }) {
                   value={p.pregunta}
                   onChange={(ev) => cambiar(cambiarPreguntaTexto(borrador, p.clave, { pregunta: ev.target.value }))}
                   aria-invalid={e?.pregunta ? 'true' : undefined}
+                  aria-describedby={e?.pregunta ? `${p.clave}-pregunta-error` : undefined}
                 />
-                {e?.pregunta && <p className="campo-error">{e.pregunta}</p>}
+                {e?.pregunta && <p id={`${p.clave}-pregunta-error`} className="campo-error">{e.pregunta}</p>}
               </div>
               <span />
             </div>
@@ -157,8 +110,9 @@ export default function CreadorCuestionario({ onIr, onJugar }) {
                     value={o.texto}
                     onChange={(ev) => cambiar(cambiarOpcion(borrador, p.clave, o.clave, ev.target.value))}
                     aria-invalid={e?.respuestas[o.clave] ? 'true' : undefined}
+                    aria-describedby={e?.respuestas[o.clave] ? `${o.clave}-error` : undefined}
                   />
-                  {e?.respuestas[o.clave] && <p className="campo-error">{e.respuestas[o.clave]}</p>}
+                  {e?.respuestas[o.clave] && <p id={`${o.clave}-error`} className="campo-error">{e.respuestas[o.clave]}</p>}
                 </div>
                 <button
                   type="button"
@@ -202,21 +156,9 @@ export default function CreadorCuestionario({ onIr, onJugar }) {
         + Agregar pregunta
       </button>
 
-      <div className="creador-pie">
-        <button type="button" className="btn btn-claro btn-grande" onClick={probar}>Probar el juego</button>
-        <button type="button" className="btn btn-primario btn-grande" onClick={guardar}>Guardar actividad</button>
-        {borrador.id && (
-          <button type="button" className="enlace-texto" onClick={nueva}>Empezar una actividad nueva</button>
-        )}
-      </div>
-      {aviso && <p className="aviso-form" role="status">{aviso}</p>}
-
-      <Guardadas
-        actividades={guardadas}
+      <PieCreador
+        creador={creador}
         detalle={(a) => `${a.preguntas.length} ${a.preguntas.length === 1 ? 'pregunta' : 'preguntas'}`}
-        onJugar={(a) => onJugar('cuestionario', { preguntas: a.preguntas })}
-        onEditar={editar}
-        onEliminar={eliminar}
       />
     </section>
   );

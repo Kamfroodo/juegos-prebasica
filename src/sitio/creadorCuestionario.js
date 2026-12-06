@@ -1,4 +1,4 @@
-import { esEmoji } from './creadorUnir.js';
+import { esEmoji } from './emoji.js';
 
 // Lógica del creador de cuestionarios (sin pantalla, para poder probarla).
 // Un "borrador" es lo que la docente está escribiendo:

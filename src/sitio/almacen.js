@@ -48,10 +48,7 @@ const rondasValidas = (a) =>
   Array.isArray(a.rondas) &&
   a.rondas.every((r) => Array.isArray(r?.items) && r.items.every((i) => typeof i?.id === 'string' && typeof i?.dibujo === 'string'));
 
-const almacenUnir = crearAlmacen({ clave: 'profejuega.actividades.unir', esValida: rondasValidas });
-export const cargarActividades = almacenUnir.cargar;
-export const guardarActividad = almacenUnir.guardar;
-export const eliminarActividad = almacenUnir.eliminar;
+export const almacenUnir = crearAlmacen({ clave: 'profejuega.actividades.unir', esValida: rondasValidas });
 
 // --- Cuestionario ---
 const preguntasValidas = (a) =>

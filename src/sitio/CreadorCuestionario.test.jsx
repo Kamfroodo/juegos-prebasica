@@ -22,6 +22,16 @@ const montar = () => {
 const PREGUNTAS_1 = [{ pregunta: '¿2 + 2?', dibujo: '', opciones: ['3', '4'], correcta: 1 }];
 
 describe('CreadorCuestionario', () => {
+  it('enlaza cada error con su campo (aria-describedby)', () => {
+    montar();
+    escribir('Respuesta 1, pregunta 1', 'a');
+    fireEvent.click(screen.getByRole('button', { name: 'Probar el juego' }));
+    const campo = screen.getByLabelText('Texto de la pregunta 1');
+    expect(campo.getAttribute('aria-invalid')).toBe('true');
+    const error = document.getElementById(campo.getAttribute('aria-describedby'));
+    expect(error.textContent).toBe('Falta la pregunta.');
+  });
+
   it('muestra el nombre, la pregunta 1 con 3 respuestas y los botones', () => {
     montar();
     expect(screen.getByLabelText('Nombre de la actividad')).toBeTruthy();
