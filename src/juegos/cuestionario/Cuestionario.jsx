@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { preguntas as PREGUNTAS } from '../../contenido/preguntas.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -11,6 +12,8 @@ export default function Cuestionario({ preguntas: datos = PREGUNTAS }) {
   const [preguntas, setPreguntas] = useState(() => prepararPreguntas(datos));
   const [estado, setEstado] = useState(estadoInicial);
   const [sonido, setSonido] = useState(true);
+
+  useProgreso(Math.min(estado.indice + (estado.resuelta ? 1 : 0), preguntas.length), preguntas.length);
 
   if (preguntas.length === 0) {
     return (

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { parejas as PAREJAS } from '../../contenido/pareja.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -25,6 +26,8 @@ function Lado({ lado }) {
 export default function BuscaPareja({ parejas: datos = PAREJAS }) {
   const [parejas] = useState(() => prepararParejas(datos));
   const [estado, setEstado] = useState(() => (parejas.length ? crearJuego(parejas) : null));
+
+  useProgreso(estado ? estado.resueltas.length : 0, estado ? estado.parejas.length : 0);
 
   if (!estado) {
     return (

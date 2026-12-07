@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { sumas as SUMAS } from '../../contenido/numeros.js';
 import { barajar } from '../../lib/barajar.js';
 import { hablar } from '../../lib/voz.js';
@@ -13,6 +14,8 @@ export default function SumaConDibujos({ sumas = SUMAS }) {
   const [opciones, setOpciones] = useState(() => (actual ? opcionesSuma(actual.a, actual.b) : []));
   const [fallos, setFallos] = useState([]);
   const [acertada, setAcertada] = useState(false);
+
+  useProgreso(actual ? (indice % orden.length) + (acertada ? 1 : 0) : 0, orden.length);
 
   if (!actual) {
     return (

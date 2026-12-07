@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { rondasAgrupar } from '../../contenido/numeros.js';
 import { barajar } from '../../lib/barajar.js';
 import { hablar } from '../../lib/voz.js';
@@ -26,6 +27,8 @@ export default function AgrupaYCuenta({ rondas = rondasAgrupar }) {
     // Una sola frase para todas las cajas: "uno, dos, tres. uno, dos."
     if (estaTerminado(r.estado)) hablar(cuentas(r.estado).map(cuentaEnVoz).join('. '));
   });
+
+  useProgreso(estado ? (indice % orden.length) + (estaTerminado(estado) ? 1 : 0) : 0, orden.length);
 
   if (!estado) {
     return (

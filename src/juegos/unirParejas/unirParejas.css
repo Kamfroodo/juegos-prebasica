@@ -135,26 +135,8 @@
   .parejas .parejas-pieza:hover { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 8px 0 #2b2140; }
 }
 
-.confeti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
-.confeti span {
-  position: absolute;
-  top: -2rem;
-  left: var(--x);
-  width: 0.8rem;
-  height: 1.3rem;
-  border-radius: 0.15rem;
-  opacity: 0;
-  animation: confeti-cae 1.8s cubic-bezier(0.23, 1, 0.32, 1) var(--demora) forwards;
-}
-@keyframes confeti-cae {
-  0% { transform: translateY(0) rotate(0); opacity: 1; }
-  100% { transform: translateY(105vh) rotate(var(--giro)); opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .parejas-puesta, .parejas .parejas-casilla.correcta, .parejas .parejas-casilla.incorrecta { animation: none; }
-  .confeti span { animation: confeti-aparece 1.2s ease-out var(--demora) forwards; top: calc(var(--demora) * 1.2); }
-  @keyframes confeti-aparece { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
 }
 
 /* --- Escena: la mascota al lado del tablero, que es una tarjeta sobre el cielo --- */

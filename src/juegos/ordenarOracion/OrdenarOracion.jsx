@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { oraciones as ORACIONES } from '../../contenido/oraciones.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -28,6 +29,8 @@ export default function OrdenarOracion({ oraciones: datos = ORACIONES }) {
       sonarSuave();
     }
   });
+
+  useProgreso(estado ? indice + (completa(estado) ? 1 : 0) : 0, oraciones.length);
 
   if (!estado) {
     return (

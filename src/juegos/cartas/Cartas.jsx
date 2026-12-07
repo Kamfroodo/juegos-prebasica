@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { cartas as CARTAS } from '../../contenido/cartas.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto } from '../../lib/sonidos.js';
@@ -11,6 +12,8 @@ const resumen = (c) => [c.dibujo, c.texto].filter(Boolean).join(' ');
 export default function Cartas({ cartas: datos = CARTAS }) {
   const [cartas] = useState(() => prepararCartas(datos));
   const [mazo, setMazo] = useState(() => nuevoMazo(cartas));
+
+  useProgreso(mazo.sacadas, cartas.length);
 
   if (cartas.length === 0) {
     return (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { reto as RETO } from '../../contenido/reto.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -30,6 +31,8 @@ export default function Reto(props) {
   useEffect(() => {
     if (estado.fase === 'tiempo' && sonido) sonarSuave();
   }, [estado.fase, sonido]);
+
+  useProgreso(Math.min(estado.indice + (estado.fase !== 'jugando' ? 1 : 0), reto.preguntas.length), reto.preguntas.length);
 
   if (reto.preguntas.length === 0) {
     return (

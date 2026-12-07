@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { grupos as GRUPOS } from '../../contenido/grupos.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -26,6 +27,8 @@ export default function Clasificar({ grupos: datos = GRUPOS }) {
     if (estaTerminado(r.estado)) hablar('¡Muy bien!');
     else hablar(`${nombreDe(piezaPorId(r.estado, piezaId))}, ${estado.grupos[grupo].nombre}`);
   });
+
+  useProgreso(estado ? Object.keys(estado.puestas).length : 0, estado ? estado.banco.length : 0);
 
   if (!estado) {
     return (

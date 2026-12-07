@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { patrones as PATRONES } from '../../contenido/patrones.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -24,6 +25,8 @@ export default function Patron({ patrones: datos = PATRONES }) {
     sonarAcierto();
     hablar('¡Muy bien!');
   });
+
+  useProgreso(ronda ? indice + (estaCompleta(ronda) ? 1 : 0) : 0, patrones.length);
 
   if (!ronda) {
     return (

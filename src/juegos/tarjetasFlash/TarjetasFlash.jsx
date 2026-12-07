@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { tarjetas as TARJETAS } from '../../contenido/tarjetas.js';
 import { hablar } from '../../lib/voz.js';
 import { prepararTarjetas, mezclarTarjetas, estadoInicial, darVuelta, mover, segmentar } from './logica.js';
@@ -7,6 +8,8 @@ import './tarjetasFlash.css';
 export default function TarjetasFlash({ tarjetas: datos = TARJETAS }) {
   const [tarjetas, setTarjetas] = useState(() => prepararTarjetas(datos));
   const [estado, setEstado] = useState(estadoInicial);
+
+  useProgreso(estado.indice, tarjetas.length);
 
   if (tarjetas.length === 0) {
     return (

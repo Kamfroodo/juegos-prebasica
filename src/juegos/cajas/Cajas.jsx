@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { cajas as CAJAS } from '../../contenido/cajas.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto } from '../../lib/sonidos.js';
@@ -11,6 +12,8 @@ const resumen = (c) => [c.dibujo, c.texto].filter(Boolean).join(' ');
 export default function Cajas({ cajas: datos = CAJAS }) {
   const [elementos] = useState(() => prepararCajas(datos));
   const [estado, setEstado] = useState(() => crearJuego(elementos));
+
+  useProgreso(estado.abiertas.length, elementos.length);
 
   if (elementos.length === 0) {
     return (

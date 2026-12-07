@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { frases as FRASES } from '../../contenido/frases.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -24,6 +25,8 @@ export default function CompletarFrase({ frases: datos = FRASES }) {
     sonarAcierto();
     if (estaCompleta(r.estado)) hablar(fraseCompleta(r.estado.partes));
   });
+
+  useProgreso(estado ? indice + (estaCompleta(estado) ? 1 : 0) : 0, frases.length);
 
   if (!estado) {
     return (

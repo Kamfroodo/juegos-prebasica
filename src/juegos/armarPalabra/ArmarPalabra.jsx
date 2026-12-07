@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { palabras as PALABRAS } from '../../contenido/palabras.js';
 import { barajar } from '../../lib/barajar.js';
 import { hablar } from '../../lib/voz.js';
@@ -27,6 +28,8 @@ export default function ArmarPalabra({ palabras = PALABRAS }) {
     if (estaCompleta(r.ronda)) hablar(actual.palabra);
     else hablar(ronda.letras.find((l) => l.id === letraId).letra);
   });
+
+  useProgreso(ronda ? (indice % orden.length) + (estaCompleta(ronda) ? 1 : 0) : 0, orden.length);
 
   if (!actual || !ronda) {
     return (

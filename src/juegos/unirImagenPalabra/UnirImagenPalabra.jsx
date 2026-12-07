@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useProgreso } from '../../components/useProgreso.js';
 import { palabras as PALABRAS } from '../../contenido/palabras.js';
 import { hablar } from '../../lib/voz.js';
 import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
@@ -20,6 +21,8 @@ export default function UnirImagenPalabra({ palabras = PALABRAS }) {
     sonarAcierto();
     hablar(pares.textos.find((t) => t.id === textoId).palabra);
   });
+
+  useProgreso(unidas.size, pares.imagenes.length);
 
   if (pares.imagenes.length === 0) {
     return (
