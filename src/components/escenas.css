@@ -51,3 +51,11 @@
   .nube { animation: none; translate: 20vw 0; }
   .progreso-relleno, .progreso-trofeo { transition: none; }
 }
+
+/* Marco de los juegos: mascota a un lado y el juego sobre una tarjeta clara */
+.escenario { display: flex; align-items: flex-end; justify-content: center; gap: clamp(0.5rem, 2vw, 1.5rem); width: min(100%, 90rem); }
+.escenario-guia { flex: none; padding-bottom: 0.5rem; }
+.escenario-tarjeta { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 1.2rem; background: rgba(255, 255, 255, 0.92); border: 3px solid #2b2140; border-radius: 1.6rem; box-shadow: 0 6px 0 #2b2140; }
+@media (max-width: 52rem) {
+  .escenario { flex-direction: column; align-items: center; }
+}

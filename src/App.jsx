@@ -10,6 +10,7 @@ import PlantillaUnir from './sitio/PlantillaUnir.jsx';
 import CreadorUnir from './sitio/CreadorUnir.jsx';
 import PlantillaCuestionario from './sitio/PlantillaCuestionario.jsx';
 import CreadorCuestionario from './sitio/CreadorCuestionario.jsx';
+import Escenario from './components/Escenario.jsx';
 import UnirParejas from './juegos/unirParejas/UnirParejas.jsx';
 import Cuestionario from './juegos/cuestionario/Cuestionario.jsx';
 import PlantillaFlash from './sitio/PlantillaFlash.jsx';
@@ -115,7 +116,13 @@ export default function App({ juegos = JUEGOS }) {
           >
             🏠
           </button>
-          <Componente {...jugando.props} />
+          {Componente === UnirParejas ? (
+            <Componente {...jugando.props} />
+          ) : (
+            <Escenario>
+              <Componente {...jugando.props} />
+            </Escenario>
+          )}
         </main>
       )}
     </>

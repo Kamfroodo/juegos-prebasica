@@ -2,6 +2,17 @@
 // Si no hay audio disponible, no hacen nada.
 let contexto = null;
 
+// Avisa a la pantalla (por ejemplo, a la mascota) que pasó algo: 'acierto' o 'duda'.
+// Así todos los juegos reaccionan sin tener que conocerse entre sí.
+export const EVENTO_REACCION = 'profejuega:reaccion';
+function avisar(tipo) {
+  try {
+    globalThis.dispatchEvent?.(new CustomEvent(EVENTO_REACCION, { detail: tipo }));
+  } catch {
+    // Sin eventos: no pasa nada.
+  }
+}
+
 function obtenerContexto() {
   const AudioCtx = globalThis.AudioContext || globalThis.webkitAudioContext;
   if (!AudioCtx) return null;
@@ -38,10 +49,12 @@ function tocar(frecuencias, duracion, tipo = 'sine', volumen = 0.15) {
 }
 
 export function sonarAcierto() {
+  avisar('acierto');
   tocar([523, 659, 784], 0.15);
 }
 
 export function sonarSuave() {
+  avisar('duda');
   tocar([220], 0.2, 'triangle', 0.08);
 }
 
