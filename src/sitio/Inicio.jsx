@@ -116,7 +116,7 @@ export default function Inicio({ juegos, onJugar, onIr }) {
         )}
       </section>
 
-      <section className="seccion seccion-tinte" aria-labelledby="t-plantillas">
+      <section className="seccion seccion-tinte portada-pradera" aria-labelledby="t-plantillas">
         <h2 id="t-plantillas">Juegos didácticos para usar y crear</h2>
         <p className="subtitulo">Elige una plantilla, juégala tal cual o créala con tu propio contenido, y mira cómo tus alumnos se motivan y aprenden jugando.</p>
         <ul className="plantillas">
@@ -153,7 +153,7 @@ export default function Inicio({ juegos, onJugar, onIr }) {
         </ul>
       </section>
 
-      <section className="seccion" aria-labelledby="t-beneficios">
+      <section className="seccion portada-brisa" aria-labelledby="t-beneficios">
         <h2 id="t-beneficios">Todo lo que necesitas para planificar</h2>
         <ul className="beneficios">
           {BENEFICIOS.map((b) => (

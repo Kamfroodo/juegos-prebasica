@@ -173,6 +173,49 @@
 .sitio .paleta-boton:hover { background: #fff0bd; }
 .sitio .enlace-texto { color: var(--primario); }
 
+/* Extensión del cielo hacia abajo: la pradera empieza donde terminan las lomas de la portada,
+   y la brisa de abajo vuelve al cielo claro con unas nubes quietas antes del pie. */
+.sitio .portada-pradera {
+  position: relative;
+  border-block: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, #fff 0 3px, transparent 4px) 0 0 / 3.2rem 3.2rem,
+    linear-gradient(180deg, #5cc16a 0, #8fd694 1.6rem, #d9f2cf 7rem, #e9f8e2 100%);
+  background-blend-mode: soft-light, normal;
+  padding-top: 4rem;
+}
+.sitio .portada-pradera > * { position: relative; z-index: 1; }
+.sitio .portada-pradera::after {
+  content: '';
+  position: absolute;
+  left: -10%; right: -10%; bottom: -2.8rem; height: 5.6rem;
+  background: #bfe6fb;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  z-index: 0;
+}
+.sitio .portada-brisa {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #bfe6fb 0, #eaf8ff 9rem, #fff 100%);
+  padding-top: 5rem;
+}
+.sitio .portada-brisa > * { position: relative; z-index: 1; }
+.sitio .portada-brisa::before, .sitio .portada-brisa::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  height: 2.4rem;
+  background: #fff;
+  border-radius: 2rem;
+  box-shadow: 1.6rem -1rem 0 0.4rem #fff, 3.6rem -0.2rem 0 0 #fff;
+}
+.sitio .portada-brisa::before { width: 6rem; top: 3.4rem; left: 8%; }
+.sitio .portada-brisa::after { width: 4.5rem; top: 5.6rem; right: 14%; opacity: 0.85; }
+@media (max-width: 40rem) {
+  .sitio .portada-brisa::before, .sitio .portada-brisa::after { display: none; }
+}
+
 /* Pie de página: franja oscura con borde superior de colores */
 .sitio .pie { text-align: left; padding: 3.5rem clamp(1rem, 6vw, 5rem) 1.5rem; background: var(--tinta); color: #ddd6f5; border-top: 0; box-shadow: inset 0 8px 0 var(--coral), inset 0 11px 0 var(--tinta), inset 0 19px 0 var(--sol); }
 .pie-columnas { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 2rem; max-width: 72rem; margin: 1rem auto 0; }
