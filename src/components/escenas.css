@@ -83,3 +83,40 @@
 }
 
 .escenario-tarjeta > .progreso { margin-bottom: 0.8rem; }
+
+/* --- Botones de acción con volumen (Siguiente, Girar, Jugar otra vez, Enviar…) ---
+   Un solo estilo para todos los juegos. Se repite la clase (.btn.btn) para ganarle a las reglas
+   de cada juego, que redefinen .btn con la misma especificidad. El color lo sigue poniendo cada juego. */
+:is(.escenario, .parejas) .btn.btn {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 60%);
+  border-width: 3px;
+  border-radius: 1rem;
+  box-shadow: inset 0 0.25rem 0 rgba(255, 255, 255, 0.45), 0 0.5rem 0 rgba(43, 33, 64, 0.55), 0 1rem 1.2rem rgba(43, 33, 64, 0.2);
+  transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.12s cubic-bezier(0.23, 1, 0.32, 1), filter 0.12s;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.escenario, .parejas) .btn.btn:hover:not(:disabled) { transform: translateY(-0.2rem); filter: brightness(1.06); }
+}
+:is(.escenario, .parejas) .btn.btn:active:not(:disabled) {
+  transform: translateY(0.4rem);
+  box-shadow: inset 0 0.25rem 0 rgba(255, 255, 255, 0.45), 0 0.1rem 0 rgba(43, 33, 64, 0.55);
+}
+:is(.escenario, .parejas) .btn.btn:disabled { box-shadow: none; background-image: none; }
+
+/* Botones redondos (voz, flechas, pausa, sonido): el mismo relieve en pequeño */
+:is(.escenario, .parejas) button[class*='-icono']:not(:disabled),
+:is(.escenario, .parejas) button[class*='-flecha']:not(:disabled) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 0.18rem 0 rgba(255, 255, 255, 0.7), 0 0.3rem 0 rgba(43, 33, 64, 0.5);
+  transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.12s cubic-bezier(0.23, 1, 0.32, 1);
+}
+:is(.escenario, .parejas) button[class*='-icono']:active:not(:disabled),
+:is(.escenario, .parejas) button[class*='-flecha']:active:not(:disabled) {
+  transform: translateY(0.25rem);
+  box-shadow: inset 0 0.18rem 0 rgba(255, 255, 255, 0.7), 0 0.05rem 0 rgba(43, 33, 64, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.escenario, .parejas) .btn.btn,
+  :is(.escenario, .parejas) button[class*='-icono'],
+  :is(.escenario, .parejas) button[class*='-flecha'] { transition: none; }
+}
