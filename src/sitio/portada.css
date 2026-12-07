@@ -199,6 +199,8 @@
   overflow: hidden;
   background: linear-gradient(180deg, #bfe6fb 0, #eaf8ff 9rem, #fff 100%);
   padding-top: 5rem;
+  max-width: none;
+  padding-inline: max(1rem, calc(50% - 33rem));
 }
 .sitio .portada-brisa > * { position: relative; z-index: 1; }
 .sitio .portada-brisa::before, .sitio .portada-brisa::after {
