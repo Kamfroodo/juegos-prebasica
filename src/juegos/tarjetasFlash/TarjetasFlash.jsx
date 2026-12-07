@@ -5,6 +5,18 @@ import { hablar } from '../../lib/voz.js';
 import { prepararTarjetas, mezclarTarjetas, estadoInicial, darVuelta, mover, segmentar } from './logica.js';
 import './tarjetasFlash.css';
 
+// El contenido de una cara: dibujos (uno o varios) y texto.
+const cara = (dibujo, texto) => (
+  <>
+    {dibujo && (
+      <span className="flash-dibujo" style={{ '--cantidad': [...segmentar(dibujo)].length }}>
+        {segmentar(dibujo).map((d, i) => <span key={i}>{d}</span>)}
+      </span>
+    )}
+    <span className="flash-texto">{texto}</span>
+  </>
+);
+
 export default function TarjetasFlash({ tarjetas: datos = TARJETAS }) {
   const [tarjetas, setTarjetas] = useState(() => prepararTarjetas(datos));
   const [estado, setEstado] = useState(estadoInicial);
@@ -37,17 +49,17 @@ export default function TarjetasFlash({ tarjetas: datos = TARJETAS }) {
       </div>
 
       <button
+        key={`${estado.indice}-${tarjeta.frente}`}
         type="button"
         className={`flash-tarjeta${estado.vuelta ? ' reverso' : ''}`}
         aria-label={`${estado.vuelta ? 'Reverso' : 'Frente'}: ${dibujo ? `${dibujo} ` : ''}${texto}. Pulsa para dar vuelta la tarjeta.`}
         onClick={() => setEstado(darVuelta(estado))}
       >
-        {dibujo && (
-          <span className="flash-dibujo" aria-hidden="true" style={{ '--cantidad': [...segmentar(dibujo)].length }}>
-            {segmentar(dibujo).map((d, i) => <span key={i}>{d}</span>)}
-          </span>
-        )}
-        <span className="flash-texto" aria-hidden="true">{texto}</span>
+        {/* La tarjeta gira en 3D: las dos caras están siempre; el nombre accesible lo da el botón. */}
+        <span className="flash-giro" aria-hidden="true">
+          <span className="flash-cara flash-frente">{cara(tarjeta.dibujoFrente, tarjeta.frente)}</span>
+          <span className="flash-cara flash-dorso">{cara(tarjeta.dibujoReverso, tarjeta.reverso)}</span>
+        </span>
       </button>
 
       <div className="flash-pie">
