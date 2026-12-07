@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { BENEFICIOS, PLANTILLAS } from './plantillas.js';
 
 // Video de la portada: corre solo, en bucle y sin sonido (como un GIF, pero mucho más liviano).
@@ -7,6 +7,16 @@ const VIDEO_PORTADA = `${import.meta.env.BASE_URL}videos/${encodeURIComponent('v
 // Portada para docentes. "juegos" son los juegos ya programados; "onJugar" abre uno.
 export default function Inicio({ juegos, onJugar, onIr }) {
   const [portadaFalla, setPortadaFalla] = useState(false);
+  const [conSonido, setConSonido] = useState(false);
+  const videoPortada = useRef(null);
+  // Empieza en silencio (los navegadores no dejan arrancar un video con sonido); el clic de la docente lo activa.
+  const alternarSonido = () => {
+    const v = videoPortada.current;
+    if (!v) return;
+    v.muted = conSonido;
+    if (!conSonido) v.play().catch(() => {});
+    setConSonido(!conSonido);
+  };
   const existe = (id) => juegos.some((j) => j.id === id);
   const listas = PLANTILLAS.filter((p) => p.pagina);
 
@@ -30,19 +40,30 @@ export default function Inicio({ juegos, onJugar, onIr }) {
           </div>
         </div>
         {!portadaFalla && (
-          <div className="hero-visual" aria-hidden="true">
+          <div className="hero-visual">
             <video
+              ref={videoPortada}
               className="hero-video"
               autoPlay
               loop
               muted
               playsInline
               preload="auto"
+              aria-hidden="true"
               tabIndex={-1}
               onError={() => setPortadaFalla(true)}
             >
               <source src={VIDEO_PORTADA} type="video/mp4" onError={() => setPortadaFalla(true)} />
             </video>
+            <button
+              type="button"
+              className="hero-sonido"
+              aria-pressed={conSonido}
+              aria-label={conSonido ? 'Silenciar el video' : 'Activar el sonido del video'}
+              onClick={alternarSonido}
+            >
+              <span aria-hidden="true">{conSonido ? '🔊' : '🔇'}</span>
+            </button>
           </div>
         )}
       </section>

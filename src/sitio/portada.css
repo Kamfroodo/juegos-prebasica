@@ -100,7 +100,10 @@
 .sitio .hero-texto { margin: 0.6rem 0 1rem; max-width: 34rem; font-size: 1.1rem; color: var(--tinta); }
 .sitio .hero-botones { justify-content: flex-start; }
 
-.hero-visual { padding: 0.5rem; }
+.hero-visual { position: relative; padding: 0.5rem; }
+.hero-sonido { position: absolute; right: 1.2rem; bottom: 1.2rem; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; font-size: 1.4rem; background: #fff; border: var(--trazo); border-radius: 50%; box-shadow: var(--sombra-chica); cursor: pointer; transition: transform 0.12s; }
+.hero-sonido:hover { transform: scale(1.08); }
+.hero-sonido:active { transform: scale(0.95); }
 .hero-video { display: block; width: 100%; height: auto; border: var(--trazo); border-radius: 1.4rem; box-shadow: var(--sombra); background: #fff; transform: rotate(1.5deg); }
 
 /* Cifras: cuatro pegatinas de colores bajo la portada */

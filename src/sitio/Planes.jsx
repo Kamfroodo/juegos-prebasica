@@ -5,10 +5,10 @@ const PLANES = [
     nombre: 'Básico',
     precio: 'Gratis',
     periodo: 'solo con registro',
-    descripcion: 'El registro es básico.',
+    descripcion: 'Para conocer ProfeJuega y ver cómo se juega.',
     beneficios: [
-      'Crea hasta 5 actividades',
-      'Opciones básicas',
+      'Prueba los demos de todas las plantillas',
+      'Juega con tu curso en la pantalla del aula',
     ],
     boton: 'Registrarme',
   },
@@ -20,7 +20,7 @@ const PLANES = [
     descripcion: 'Para usar a menudo nuestras plantillas más populares.',
     beneficios: [
       'Accede a recursos didácticos',
-      'Crea y edita actividades sin límite',
+      'Crea y edita tus propias plantillas sin límite',
       'Crea contenido para tus clases al instante con IA',
       'Aumenta la participación con temporizadores, puntuación y más',
       'Imprime para dar clase sin conexión',
@@ -34,7 +34,7 @@ const PLANES = [
     periodo: 'al mes',
     descripcion: 'Para acceder sin límites a todos los recursos didácticos.',
     beneficios: [
-      'Crea y edita actividades sin límite',
+      'Crea y edita tus propias plantillas sin límite',
       'Crea contenido para tus clases al instante con IA',
       'Aumenta la participación con temporizadores, puntuación y más',
       'Imprime para dar clase sin conexión',
