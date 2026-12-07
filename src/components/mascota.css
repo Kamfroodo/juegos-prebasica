@@ -22,6 +22,16 @@
 @keyframes mascota-mira { from { transform: rotate(0); } to { transform: rotate(6deg); } }
 @keyframes mascota-ladea { from { transform: rotate(0); } to { transform: rotate(-9deg); } }
 
+/* Bloqui 2: las notas suben y bajan; la radio late al ritmo */
+.mascota-nota { animation: mascota-nota 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.mascota-nota.n2 { animation-delay: -0.6s; }
+.mascota-nota.n3 { animation-delay: -1.2s; }
+.mascota-nota.n4 { animation-delay: -1.8s; }
+.mascota-nota.n5 { animation-delay: -2.4s; }
+.mascota-radio { transform-box: fill-box; transform-origin: center bottom; animation: mascota-ritmo 0.8s ease-in-out infinite; }
+@keyframes mascota-nota { 0%, 100% { transform: translateY(4px) rotate(-8deg); opacity: 0.55; } 50% { transform: translateY(-8px) rotate(8deg); opacity: 1; } }
+@keyframes mascota-ritmo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06, 0.96); } }
+
 @media (prefers-reduced-motion: reduce) {
   .mascota * { animation: none !important; }
 }

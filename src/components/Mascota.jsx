@@ -14,13 +14,14 @@ function Bloque({ x, y, w, h, r = 5, tono, canto, dx = 3, dy = 4 }) {
 
 // "Bloqui": un personaje de bloques de madera, dibujado en SVG (sin imágenes ni librerías).
 // estado: 'quieta' (respira), 'atenta' (mira el tablero), 'celebra' (salta con los brazos arriba) o 'duda' (ladea la cabeza).
+// Con musica es Bloqui 2: audífonos, una radio a sus pies y notas que flotan.
 // Es decorativo: el significado ya está en el texto y los sonidos del juego.
-export default function Mascota({ estado = 'quieta', tamano = '9rem' }) {
+export default function Mascota({ estado = 'quieta', tamano = '9rem', musica = false }) {
   return (
     <svg
       className={`mascota mascota-${estado}`}
       style={{ width: tamano, height: tamano }}
-      viewBox="0 0 124 144"
+      viewBox={musica ? '-26 -18 184 168' : '0 0 124 144'}
       aria-hidden="true"
       focusable="false"
     >
@@ -79,8 +80,39 @@ export default function Mascota({ estado = 'quieta', tamano = '9rem' }) {
           <circle cx="36" cy="46" r="6" fill="url(#bq-mejilla)" />
           <circle cx="84" cy="46" r="6" fill="url(#bq-mejilla)" />
           <path className="mascota-boca" d="M49 47 Q60 56 71 47" fill="none" stroke="#1b1424" strokeWidth="3.2" strokeLinecap="round" />
+          {musica && (
+            <g>
+              <path d="M27 34 C24 -8, 96 -8, 93 34" fill="none" stroke="#a85a0c" strokeWidth="9" strokeLinecap="round" />
+              <path d="M27 34 C24 -8, 96 -8, 93 34" fill="none" stroke="#f59a2f" strokeWidth="6" strokeLinecap="round" />
+              <path d="M30 10 C44 -2, 76 -2, 90 10" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.4" />
+              <rect x="16" y="24" width="15" height="32" rx="7" fill="#f59a2f" stroke="#7bbf3a" strokeWidth="3" />
+              <rect x="89" y="24" width="15" height="32" rx="7" fill="#f59a2f" stroke="#7bbf3a" strokeWidth="3" />
+              <rect x="19" y="28" width="5" height="12" rx="2.5" fill="#fff" opacity="0.4" />
+              <rect x="92" y="28" width="5" height="12" rx="2.5" fill="#fff" opacity="0.4" />
+            </g>
+          )}
         </g>
       </g>
+      {musica && (
+        <>
+          <g className="mascota-radio">
+            <rect x="99" y="115" width="22" height="8" rx="3" fill="none" stroke="#2c4fc2" strokeWidth="2.6" />
+            <rect x="92" y="122" width="38" height="18" rx="4" fill="#d63a2a" stroke="#9a2418" strokeWidth="1" />
+            <circle cx="100" cy="132" r="5.6" fill="#f2b705" stroke="#8a6100" strokeWidth="1" />
+            <circle cx="100" cy="132" r="2.4" fill="#4a3a10" />
+            <circle cx="122" cy="132" r="5.6" fill="#f2b705" stroke="#8a6100" strokeWidth="1" />
+            <circle cx="122" cy="132" r="2.4" fill="#4a3a10" />
+            <rect x="105" y="127" width="12" height="9" rx="2" fill="#4f7cf0" />
+          </g>
+          <g className="mascota-notas" fontWeight="800">
+            <text className="mascota-nota n1" x="-16" y="40" fontSize="19" fill="#ef6a8a">♪</text>
+            <text className="mascota-nota n2" x="-22" y="76" fontSize="24" fill="#8f6bd6">♫</text>
+            <text className="mascota-nota n3" x="128" y="22" fontSize="22" fill="#34b98a">♫</text>
+            <text className="mascota-nota n4" x="138" y="62" fontSize="19" fill="#f2a60a">♪</text>
+            <text className="mascota-nota n5" x="126" y="92" fontSize="17" fill="#4f7cf0">♪</text>
+          </g>
+        </>
+      )}
     </svg>
   );
 }

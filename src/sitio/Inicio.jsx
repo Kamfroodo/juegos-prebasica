@@ -79,7 +79,7 @@ export default function Inicio({ juegos, onJugar, onIr }) {
               aria-expanded={paso !== null}
               onClick={abrirHistoria}
             >
-              <Mascota estado={paso === null ? 'quieta' : 'celebra'} tamano="clamp(5rem, 9vw, 8rem)" />
+              <Mascota musica estado={paso === null ? 'quieta' : 'celebra'} tamano="clamp(8rem, 14vw, 12rem)" />
             </button>
             {paso !== null && (
               <div className="hero-historia" role="group" aria-label="Bloqui cuenta su historia">

@@ -77,10 +77,12 @@
 .hero .cielo-sol { top: 1.2rem; right: 3vw; }
 .hero .loma-atras { height: 3.2rem; }
 .hero .loma-frente { height: 2.6rem; bottom: -1.2rem; }
-.hero-mascota { position: absolute; left: -2.5rem; bottom: -1rem; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 3px 0 rgba(43, 33, 64, 0.25)); }
+.hero-mascota { position: absolute; left: -2.5rem; bottom: -1rem; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; }
+/* Bloqui 2 es el mismo SVG de los juegos, sin fondo */
+.hero-mascota { filter: drop-shadow(0 3px 0 rgba(43, 33, 64, 0.25)); }
 .hero-mascota:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 1rem; }
 /* Globo de diálogo de Bloqui: entra desde su esquina con un pequeño pop */
-.hero-historia { position: absolute; left: 0.5rem; bottom: 8.5rem; z-index: 3; width: min(22rem, 92%); padding: 1rem 1.2rem; background: #fff; border: var(--trazo); border-radius: 1.2rem; box-shadow: var(--sombra-chica); transform-origin: 2rem 100%; animation: historia-entra 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+.hero-historia { position: absolute; left: 0.5rem; bottom: 10rem; z-index: 3; width: min(22rem, 92%); padding: 1rem 1.2rem; background: #fff; border: var(--trazo); border-radius: 1.2rem; box-shadow: var(--sombra-chica); transform-origin: 2rem 100%; animation: historia-entra 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
 .hero-historia::after { content: ''; position: absolute; left: 2.2rem; bottom: -0.8rem; width: 1.2rem; height: 1.2rem; background: #fff; border-right: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); transform: rotate(45deg); }
 .hero-historia p { margin: 0 0 0.8rem; font-size: 1.05rem; color: var(--tinta); }
 @keyframes historia-entra { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
@@ -199,3 +201,20 @@
 
 /* Lista desplegable de los formularios (por ejemplo, el tiempo del reto) */
 .sitio .campo select { font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; max-width: 16rem; border: 2px solid var(--tinta); border-radius: 0.7rem; background: #fff; color: var(--tinta); }
+
+/* --- Página de una plantilla: sobre el mismo cielo de la portada, con el video a un lado del texto --- */
+.sitio .plantilla-fondo { position: relative; overflow: hidden; min-height: 85vh; padding: 1.5rem clamp(1rem, 4vw, 3rem) 5rem; background: linear-gradient(180deg, #7ec8f7 0%, #bfe6fb 60%, #eaf8ff 100%); }
+.sitio .plantilla-fondo .plantilla-pagina { position: relative; z-index: 1; max-width: 68rem; padding: clamp(1.2rem, 3vw, 2rem); background: rgba(255, 255, 255, 0.95); border: var(--trazo); border-radius: 1.6rem; box-shadow: var(--sombra); text-align: left; align-items: stretch; }
+.sitio .plantilla-fondo .volver-plantillas { align-self: flex-start; padding: 0.35rem 0.9rem; background: #fff; border: 2px solid var(--tinta); border-radius: 999px; box-shadow: 0 3px 0 var(--tinta); text-decoration: none; color: var(--tinta); }
+.plantilla-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.plantilla-info { display: flex; flex-direction: column; gap: 1.1rem; }
+.plantilla-encabezado { display: flex; align-items: center; gap: 1rem; }
+.sitio .plantilla-encabezado h1 { margin: 0; text-align: left; }
+.sitio .plantilla-fondo .plantilla-pagina-icono { flex: none; width: 4.6rem; height: 4.6rem; font-size: 2.6rem; border: var(--trazo); border-radius: 1.1rem; box-shadow: var(--sombra-chica); transform: rotate(-4deg); }
+.sitio .plantilla-fondo .plantilla-video { width: 100%; max-width: none; border: var(--trazo); border-radius: 1.2rem; box-shadow: var(--sombra); transform: rotate(-0.8deg); }
+.plantilla-acciones { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.plantilla-bloqui { position: absolute; right: 1.2rem; bottom: -2.6rem; z-index: 2; pointer-events: none; filter: drop-shadow(0 3px 0 rgba(43, 33, 64, 0.25)); }
+@media (min-width: 56rem) {
+  .plantilla-cuerpo.con-video { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; }
+}
+@media (max-width: 52rem) { .plantilla-bloqui { display: none; } }
