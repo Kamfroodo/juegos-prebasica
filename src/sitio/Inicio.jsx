@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { BENEFICIOS, PLANTILLAS } from './plantillas.js';
+import Mascota from '../components/Mascota.jsx';
+import '../components/escenas.css';
 
 // Video de la portada: corre solo, en bucle y sin sonido (como un GIF, pero mucho más liviano).
 const VIDEO_PORTADA = `${import.meta.env.BASE_URL}videos/${encodeURIComponent('video portada.mp4')}`;
@@ -23,6 +25,14 @@ export default function Inicio({ juegos, onJugar, onIr }) {
   return (
     <>
       <section className="hero">
+        <div className="hero-cielo" aria-hidden="true">
+          <span className="cielo-sol" />
+          <span className="nube nube-1" />
+          <span className="nube nube-2" />
+          <span className="nube nube-3" />
+          <span className="loma loma-atras" />
+          <span className="loma loma-frente" />
+        </div>
         <div>
           <h1><span>¡Tu clase, jugando!</span></h1>
           <p className="hero-lema">Crea juegos que tus niños no quieren dejar</p>
@@ -41,6 +51,7 @@ export default function Inicio({ juegos, onJugar, onIr }) {
         </div>
         {!portadaFalla && (
           <div className="hero-visual">
+            <span className="hero-mascota"><Mascota estado="quieta" tamano="clamp(5rem, 9vw, 8rem)" /></span>
             <video
               ref={videoPortada}
               className="hero-video"

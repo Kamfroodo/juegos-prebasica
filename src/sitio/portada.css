@@ -68,22 +68,17 @@
   gap: 2rem;
   text-align: left;
   padding: clamp(1.2rem, 3vw, 2rem) clamp(1rem, 6vw, 5rem) clamp(3.2rem, 5vw, 4rem);
-  background:
-    radial-gradient(circle at 92% 12%, var(--rosa) 0 4rem, transparent 4.1rem),
-    radial-gradient(circle at 4% 88%, var(--cielo) 0 3rem, transparent 3.1rem),
-    var(--sol);
-  border-bottom: var(--trazo);
+  background: linear-gradient(180deg, #7ec8f7 0%, #bfe6fb 60%, #eaf8ff 100%);
+  overflow: hidden;
 }
-.sitio .hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2.6rem;
-  background: radial-gradient(circle at 1.5rem -0.2rem, var(--papel) 1.5rem, transparent 1.55rem) 0 0 / 3rem 2.6rem repeat-x;
-  pointer-events: none;
-}
+/* El cielo de la portada: mismas nubes, sol y lomas que los juegos */
+.hero-cielo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sitio .hero > :not(.hero-cielo) { position: relative; z-index: 1; }
+.hero .cielo-sol { top: 1.2rem; right: 3vw; }
+.hero .loma-atras { height: 3.2rem; }
+.hero .loma-frente { height: 2.6rem; bottom: -1.2rem; }
+.hero-mascota { position: absolute; left: -2.5rem; bottom: -1rem; z-index: 2; filter: drop-shadow(0 3px 0 rgba(43, 33, 64, 0.25)); }
+@media (max-width: 52rem) { .hero-mascota { display: none; } }
 .sitio .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 800; max-width: none; margin: 0; line-height: 1.02; letter-spacing: -0.02em; color: var(--tinta); }
 .sitio .hero h1 span {
   display: inline-block;
