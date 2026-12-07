@@ -350,7 +350,7 @@
 .plantilla-pagina h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
 .plantilla-pagina-texto { display: flex; flex-direction: column; gap: 1rem; text-align: left; font-size: 1.1rem; color: #3d3358; }
 
-/* Creador de juegos para unir */
+/* Creador de "Arrastra y suelta" */
 .creador { max-width: 52rem; display: flex; flex-direction: column; gap: 1.25rem; }
 .creador > h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); text-align: center; }
 .creador h2 { text-align: left; font-size: 1.4rem; }

@@ -17,7 +17,7 @@ import {
   aRondas,
 } from './creadorUnir.js';
 
-// Creador del juego para unir: la docente escribe pares de dibujo + nombre, por rondas.
+// Creador del juego de arrastrar y soltar: la docente escribe pares de dibujo + nombre, por rondas.
 // Puede probarlo, guardarlo en este navegador y volver a abrirlo.
 export default function CreadorUnir({ onIr, onJugar }) {
   const [activa, setActiva] = useState(null); // fila donde se pone el dibujo de la paleta: { r, clave }
@@ -63,7 +63,7 @@ export default function CreadorUnir({ onIr, onJugar }) {
         ← Volver a la plantilla
       </button>
 
-      <h1>Crea tu juego para unir</h1>
+      <h1>Crea tu juego de arrastrar y soltar</h1>
       <p className="subtitulo">
         Escribe el nombre de tu actividad y agrega los dibujos de cada ronda. Los estudiantes llevan cada dibujo a la
         casilla de su silueta.

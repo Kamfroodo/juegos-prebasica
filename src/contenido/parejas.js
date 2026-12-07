@@ -1,4 +1,4 @@
-// Contenido del juego "Unir parejas con siluetas" (plantilla "Creador de juegos para unir").
+// Contenido del juego "Unir parejas con siluetas" (plantilla "Arrastra y suelta").
 // Cada ronda es una pantalla: una lista de dibujos que el estudiante lleva a la casilla de su silueta.
 // - id: nombre corto, en minúsculas y sin repetirse dentro de la ronda (se usa para leer en voz alta y para accesibilidad).
 // - dibujo: un emoji.

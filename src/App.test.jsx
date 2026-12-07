@@ -9,29 +9,10 @@ const juegos = [
 
 // La portada repite estos nombres en la barra, las tarjetas de plantillas y el pie: se busca en cada zona.
 const enBarra = (nombre) => within(screen.getByRole('banner')).getByRole('button', { name: nombre });
+const portada = () => screen.queryByRole('heading', { name: /Tu clase, jugando/ });
 const tarjeta = (nombre) => within(document.querySelector('.plantillas')).getByRole('button', { name: nombre });
 
 describe('App', () => {
-  it('muestra un botón por juego', () => {
-    render(<App juegos={juegos} />);
-    expect(screen.getByLabelText('Juego A')).toBeTruthy();
-    expect(screen.getByLabelText('Juego B')).toBeTruthy();
-  });
-
-  it('al hacer clic muestra el juego', () => {
-    render(<App juegos={juegos} />);
-    fireEvent.click(screen.getByLabelText('Juego A'));
-    expect(screen.getByText('contenido del juego A')).toBeTruthy();
-  });
-
-  it('Volver regresa al menú', () => {
-    render(<App juegos={juegos} />);
-    fireEvent.click(screen.getByLabelText('Juego B'));
-    fireEvent.click(screen.getByLabelText('Volver'));
-    expect(screen.getByLabelText('Juego A')).toBeTruthy();
-    expect(screen.getByLabelText('Juego B')).toBeTruthy();
-  });
-
   it('la barra tiene las cinco secciones', () => {
     render(<App juegos={juegos} />);
     for (const texto of ['Inicio', 'Funciones', 'Planes', 'Registro', 'Iniciar sesión']) {
@@ -39,28 +20,27 @@ describe('App', () => {
     }
   });
 
-  it('los demos de juegos van arriba de "Todo lo que necesitas para planificar"', () => {
+  it('la portada ya no tiene la sección de demos: cada plantilla trae su propio ejemplo', () => {
     render(<App juegos={juegos} />);
-    const demos = screen.getByRole('heading', { name: 'Pruébalo ahora con tu clase' });
-    const beneficios = screen.getByRole('heading', { name: 'Todo lo que necesitas para planificar' });
-    expect(demos.compareDocumentPosition(beneficios) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Pruébalo ahora con tu clase' })).toBeNull();
+    expect(screen.queryByLabelText('Juego A')).toBeNull();
   });
 
-  it('"Creador de juegos para unir" abre su página y "Crear plantilla" abre el creador', () => {
+  it('"Arrastra y suelta" abre su página y "Crear plantilla" abre el creador', () => {
     render(<App juegos={juegos} />);
-    fireEvent.click(tarjeta(/Creador de juegos para unir/));
-    expect(screen.getByRole('heading', { name: 'Creador de juegos para unir' })).toBeTruthy();
-    expect(screen.getByText(/Arma tus propios juegos para unir/)).toBeTruthy();
+    fireEvent.click(tarjeta(/^Arrastra y suelta/));
+    expect(screen.getByRole('heading', { name: 'Arrastra y suelta' })).toBeTruthy();
+    expect(screen.getByText(/Arma tus propios juegos de arrastrar y soltar/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Crear plantilla' }));
-    expect(screen.getByRole('heading', { name: 'Crea tu juego para unir' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Crea tu juego de arrastrar y soltar' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '← Volver a la plantilla' }));
     fireEvent.click(screen.getByRole('button', { name: '← Volver al inicio' }));
-    expect(screen.getByLabelText('Juego A')).toBeTruthy();
+    expect(portada()).toBeTruthy();
   });
 
   it('probar el juego desde el creador y volver conserva lo escrito', () => {
     render(<App juegos={juegos} />);
-    fireEvent.click(tarjeta(/Creador de juegos para unir/));
+    fireEvent.click(tarjeta(/^Arrastra y suelta/));
     fireEvent.click(screen.getByRole('button', { name: 'Crear plantilla' }));
     fireEvent.change(screen.getByLabelText('Dibujo 1, ronda 1'), { target: { value: '🐱' } });
     fireEvent.change(screen.getByLabelText('Nombre 1, ronda 1'), { target: { value: 'gato' } });
@@ -70,17 +50,17 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Enviar respuestas' })).toBeTruthy();
     expect(screen.getByLabelText('Silueta de gato')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Volver'));
-    expect(screen.getByRole('heading', { name: 'Crea tu juego para unir' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Crea tu juego de arrastrar y soltar' })).toBeTruthy();
     expect(screen.getByLabelText('Nombre 2, ronda 1').value).toBe('perro');
   });
 
   it('"Probar un ejemplo" abre el juego de unir parejas y 🏠 regresa a la página de la plantilla', () => {
     render(<App juegos={juegos} />);
-    fireEvent.click(tarjeta(/Creador de juegos para unir/));
+    fireEvent.click(tarjeta(/^Arrastra y suelta/));
     fireEvent.click(screen.getByRole('button', { name: 'Probar un ejemplo' }));
     expect(screen.getByRole('button', { name: 'Enviar respuestas' })).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Volver'));
-    expect(screen.getByRole('heading', { name: 'Creador de juegos para unir' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Arrastra y suelta' })).toBeTruthy();
   });
 
   it('la tarjeta Cuestionario abre su página; Crear plantilla abre el creador; Probar abre el juego', () => {
@@ -308,8 +288,8 @@ describe('App', () => {
     render(<App juegos={juegos} />);
     fireEvent.click(enBarra('Iniciar sesión'));
     expect(screen.getByRole('heading', { name: 'Inicia sesión' })).toBeTruthy();
-    expect(screen.queryByLabelText('Juego A')).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Tu clase, jugando/ })).toBeNull();
     fireEvent.click(enBarra('Inicio'));
-    expect(screen.getByLabelText('Juego A')).toBeTruthy();
+    expect(portada()).toBeTruthy();
   });
 });

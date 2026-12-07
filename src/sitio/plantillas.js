@@ -2,7 +2,7 @@
 // Si tiene "pagina", la tarjeta abre la página de esa plantilla.
 // Si no, y "juegoId" coincide con un juego del registro, la tarjeta permite probarlo.
 export const PLANTILLAS = [
-  { id: 'parejas', nombre: 'Creador de juegos para unir', icono: '🔗', texto: 'Arrastra y suelta cada palabra junto a su definición.', pagina: 'plantilla-unir' },
+  { id: 'parejas', nombre: 'Arrastra y suelta', icono: '🔗', texto: 'Lleva cada dibujo hasta su silueta, arrastrándolo o con un clic.', pagina: 'plantilla-unir' },
   { id: 'cuestionario', nombre: 'Cuestionario', icono: '✅', texto: 'Una serie de preguntas de opción múltiple. Pulsa la respuesta correcta para continuar.', pagina: 'plantilla-cuestionario' },
   { id: 'flash', nombre: 'Tarjetas flash', icono: '🃏', texto: 'Ponte a prueba usando tarjetas con indicaciones en el anverso y respuestas en el reverso.', pagina: 'plantilla-flash' },
   { id: 'grupo', nombre: 'Clasifica en grupos', icono: '🧺', texto: 'Lleva cada elemento al grupo al que pertenece, arrastrándolo o con un clic.', pagina: 'plantilla-grupos' },

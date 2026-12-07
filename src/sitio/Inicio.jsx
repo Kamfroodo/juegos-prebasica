@@ -116,25 +116,6 @@ export default function Inicio({ juegos, onJugar, onIr }) {
         )}
       </section>
 
-      <section className="seccion" aria-labelledby="t-juegos">
-        <h2 id="t-juegos">Pruébalo ahora con tu clase</h2>
-        <p className="subtitulo">Demos de los materiales que ofrecemos: cuatro juegos listos para proyectar en el aula y jugar con el mouse.</p>
-        <div className="juegos-demo">
-          {juegos.map((j) => (
-            <button
-              key={j.id}
-              type="button"
-              className="juego-demo"
-              aria-label={j.titulo}
-              onClick={() => onJugar(j.id)}
-            >
-              <span className="juego-demo-dibujo" aria-hidden="true">{j.dibujo}</span>
-              <span className="juego-demo-titulo" aria-hidden="true">{j.titulo}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
       <section className="seccion seccion-tinte" aria-labelledby="t-plantillas">
         <h2 id="t-plantillas">Juegos didácticos para usar y crear</h2>
         <p className="subtitulo">Elige una plantilla, juégala tal cual o créala con tu propio contenido, y mira cómo tus alumnos se motivan y aprenden jugando.</p>

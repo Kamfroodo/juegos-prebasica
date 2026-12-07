@@ -1,6 +1,6 @@
 import { esEmoji } from './emoji.js';
 
-// Lógica del creador de juegos para unir (sin pantalla, para poder probarla).
+// Lógica del creador de "Arrastra y suelta" (sin pantalla, para poder probarla).
 // Un "borrador" es lo que la docente está escribiendo: { id, titulo, rondas: [{ filas: [{ clave, dibujo, nombre }] }] }.
 // Al jugar o guardar se convierte a rondas del juego: [{ items: [{ id, dibujo }] }].
 export const MAX_POR_RONDA = 9;
