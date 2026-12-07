@@ -1,10 +1,18 @@
 import { useRef, useState } from 'react';
 import { BENEFICIOS, PLANTILLAS } from './plantillas.js';
 import Mascota from '../components/Mascota.jsx';
+import { hablar } from '../lib/voz.js';
 import '../components/escenas.css';
 
 // Video de la portada: corre solo, en bucle y sin sonido (como un GIF, pero mucho más liviano).
 const VIDEO_PORTADA = `${import.meta.env.BASE_URL}videos/${encodeURIComponent('video portada.mp4')}`;
+
+// La historia de Bloqui: se cuenta de a un paso, con su voz si el navegador la tiene.
+const HISTORIA = [
+  '¡Hola! Soy Bloqui. Nací entre bloques de colores y me encanta jugar.',
+  'Mi misión es una sola: ayudarte en todo momento.',
+  'Si juegas, te animo con cada acierto. Si te equivocas, no pasa nada: lo intentamos otra vez. Y si eres profe, aquí tienes juegos listos para tu clase.',
+];
 
 // Portada para docentes. "juegos" son los juegos ya programados; "onJugar" abre uno.
 export default function Inicio({ juegos, onJugar, onIr }) {
@@ -18,6 +26,19 @@ export default function Inicio({ juegos, onJugar, onIr }) {
     v.muted = conSonido;
     if (!conSonido) v.play().catch(() => {});
     setConSonido(!conSonido);
+  };
+  const [paso, setPaso] = useState(null); // null = cerrada; 0..2 = qué parte de la historia se cuenta
+  const abrirHistoria = () => {
+    setPaso(0);
+    hablar(HISTORIA[0]);
+  };
+  const siguientePaso = () => {
+    if (paso >= HISTORIA.length - 1) {
+      setPaso(null);
+      return;
+    }
+    setPaso(paso + 1);
+    hablar(HISTORIA[paso + 1]);
   };
   const existe = (id) => juegos.some((j) => j.id === id);
   const listas = PLANTILLAS.filter((p) => p.pagina);
@@ -51,7 +72,23 @@ export default function Inicio({ juegos, onJugar, onIr }) {
         </div>
         {!portadaFalla && (
           <div className="hero-visual">
-            <span className="hero-mascota"><Mascota estado="quieta" tamano="clamp(5rem, 9vw, 8rem)" /></span>
+            <button
+              type="button"
+              className="hero-mascota"
+              aria-label="Conoce a Bloqui"
+              aria-expanded={paso !== null}
+              onClick={abrirHistoria}
+            >
+              <Mascota estado={paso === null ? 'quieta' : 'celebra'} tamano="clamp(5rem, 9vw, 8rem)" />
+            </button>
+            {paso !== null && (
+              <div className="hero-historia" role="group" aria-label="Bloqui cuenta su historia">
+                <p>{HISTORIA[paso]}</p>
+                <button type="button" className="btn btn-primario" onClick={siguientePaso}>
+                  {paso >= HISTORIA.length - 1 ? 'Cerrar' : 'Siguiente'}
+                </button>
+              </div>
+            )}
             <video
               ref={videoPortada}
               className="hero-video"
