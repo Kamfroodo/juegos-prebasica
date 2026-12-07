@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePista } from '../../components/usePista.js';
 import { useProgreso } from '../../components/useProgreso.js';
 import { parejas as PAREJAS } from '../../contenido/pareja.js';
 import { hablar } from '../../lib/voz.js';
@@ -38,6 +39,7 @@ export default function BuscaPareja({ parejas: datos = PAREJAS }) {
   useEffect(() => () => clearTimeout(reloj.current), []);
 
   useProgreso(estado ? estado.resueltas.length : 0, estado ? estado.parejas.length : 0);
+  usePista(() => (estado && !terminado(estado) ? { resaltar: ['respuesta'], decir: 'Mira esta respuesta' } : null));
 
   if (!estado) {
     return (
@@ -112,6 +114,7 @@ export default function BuscaPareja({ parejas: datos = PAREJAS }) {
                 key={p.id}
                 ref={(el) => { botones.current[p.id] = el; }}
                 type="button"
+                data-pista={p.id === pista?.id ? 'respuesta' : undefined}
                 className={union?.id === p.id ? 'pareja-respuesta unida' : 'pareja-respuesta'}
                 aria-label={`Respuesta ${resumen(p.respuesta)}`} onClick={() => alElegir(p)}
               >

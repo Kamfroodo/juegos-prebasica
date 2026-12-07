@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePista } from '../../components/usePista.js';
 import { useProgreso } from '../../components/useProgreso.js';
 import { patrones as PATRONES } from '../../contenido/patrones.js';
 import { hablar } from '../../lib/voz.js';
@@ -27,6 +28,7 @@ export default function Patron({ patrones: datos = PATRONES }) {
   });
 
   useProgreso(ronda ? indice + (estaCompleta(ronda) ? 1 : 0) : 0, patrones.length);
+  usePista(() => (ronda && !estaCompleta(ronda) ? { resaltar: ['respuesta', 'hueco'], decir: 'Mira qué dibujo sigue en el patrón' } : null));
 
   if (!ronda) {
     return (
@@ -55,6 +57,7 @@ export default function Patron({ patrones: datos = PATRONES }) {
           id={0}
           onSoltar={soltar}
           className={`patron-hueco${fin ? ' llena' : ''}`}
+          data-pista="hueco"
           aria-label={fin ? `Espacio completado con ${ronda.respuesta}` : 'Espacio vacío: ¿cuál sigue?'}
         >
           {fin ? ronda.respuesta : '❓'}
@@ -73,7 +76,7 @@ export default function Patron({ patrones: datos = PATRONES }) {
       ) : (
         <div className="fila patron-banco" aria-label="Opciones">
           {libres(ronda).map((o) => (
-            <Pieza key={o.id} id={o.id} seleccionada={seleccionada === o.id} onElegir={elegir} aria-label={`Opción ${o.dibujo}`}>
+            <Pieza key={o.id} id={o.id} seleccionada={seleccionada === o.id} onElegir={elegir} aria-label={`Opción ${o.dibujo}`} data-pista={o.dibujo === ronda.respuesta ? 'respuesta' : undefined}>
               {o.dibujo}
             </Pieza>
           ))}

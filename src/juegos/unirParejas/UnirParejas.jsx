@@ -9,6 +9,8 @@ import Mascota from '../../components/Mascota.jsx';
 import Confeti from '../../components/Confeti.jsx';
 import EscenaCielo from '../../components/EscenaCielo.jsx';
 import BarraProgreso from '../../components/BarraProgreso.jsx';
+import GloboBloqui from '../../components/GloboBloqui.jsx';
+import { ERRORES_PARA_PISTA, resaltarTemporal } from '../../components/usePista.js';
 import {
   COLORES,
   crearRonda,
@@ -32,6 +34,8 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
   const [segundos, setSegundos] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [sonido, setSonido] = useState(true);
+  const [errores, setErrores] = useState(0); // envíos con errores seguidos: tras varios, Bloqui ofrece una pista
+  const [ofreciendo, setOfreciendo] = useState(false);
   const [animo, setAnimo] = useState('quieta'); // cómo se ve la mascota: quieta, celebra o duda
 
   const ronda = rondas[indice];
@@ -97,13 +101,28 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
     if (incorrectas(nuevo).length > 0) {
       suave();
       setAnimo('duda');
+      const n = errores + 1;
+      setErrores(n);
+      if (n >= ERRORES_PARA_PISTA) {
+        setOfreciendo(true);
+        if (sonido) hablar('¿Quieres una pista?');
+      }
       return;
     }
+    setErrores(0);
     if (nuevo.bloqueadas.length > estado.bloqueadas.length) {
       setAnimo('celebra');
       if (sonido) sonarAcierto();
     }
     if (sonido && rondaCompleta(nuevo, ronda)) hablar('¡Muy bien!');
+  };
+
+  // La pista señala la próxima imagen sin colocar y su casilla.
+  const aceptarPista = () => {
+    setOfreciendo(false);
+    setErrores(0);
+    resaltarTemporal(['pieza', 'casilla']);
+    if (sonido) hablar('Mira esta imagen y su casilla');
   };
 
   const reiniciar = () => {
@@ -141,7 +160,8 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
 
       <div className="parejas-juego">
       <div className="parejas-guia">
-        <Mascota estado={animo === 'quieta' && seleccionada !== null ? 'atenta' : animo} tamano="clamp(7rem, 15vw, 14rem)" />
+        {ofreciendo && <GloboBloqui alAceptar={aceptarPista} alRechazar={() => { setOfreciendo(false); setErrores(0); }} />}
+        <Mascota estado={ofreciendo || (animo === 'quieta' && seleccionada !== null) ? 'atenta' : animo} tamano="clamp(7rem, 15vw, 14rem)" />
       </div>
       <div className={pausado ? 'parejas-tablero pausado' : 'parejas-tablero'} aria-hidden={pausado ? 'true' : undefined}>
         {terminado && libres.length === 0 && (
@@ -157,6 +177,7 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
               className="parejas-pieza"
               style={{ borderColor: colorDe(id) }}
               aria-label={`Imagen de ${id}`}
+              data-pista={id === libres[0] ? 'pieza' : undefined}
             >
               {nombreDe(id).dibujo}
             </Pieza>
@@ -178,6 +199,7 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
                   className={`parejas-casilla ${clase}`}
                   data-estado={clase}
                   aria-label={`Casilla de ${id}`}
+                  data-pista={id === libres[0] ? 'casilla' : undefined}
                 >
                   {puesta !== undefined && <span className="parejas-puesta">{nombreDe(puesta).dibujo}</span>}
                   {marca && <span className="parejas-marca" aria-hidden="true">{marca}</span>}

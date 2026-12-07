@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePista } from '../../components/usePista.js';
 import { useProgreso } from '../../components/useProgreso.js';
 import { preguntas as PREGUNTAS } from '../../contenido/preguntas.js';
 import { hablar } from '../../lib/voz.js';
@@ -14,6 +15,7 @@ export default function Cuestionario({ preguntas: datos = PREGUNTAS }) {
   const [sonido, setSonido] = useState(true);
 
   useProgreso(Math.min(estado.indice + (estado.resuelta ? 1 : 0), preguntas.length), preguntas.length);
+  usePista(() => (estado && !estado.resuelta ? { resaltar: ['correcta'], decir: 'Fíjate en esta respuesta' } : null));
 
   if (preguntas.length === 0) {
     return (
@@ -92,6 +94,7 @@ export default function Cuestionario({ preguntas: datos = PREGUNTAS }) {
             <button
               key={o.id}
               type="button"
+              data-pista={o.correcta && !descartada ? 'correcta' : undefined}
               className={`cuestionario-opcion${descartada ? ' descartada' : ''}${acertada ? ' acertada' : ''}`}
               style={{ '--color': COLORES[k % COLORES.length] }}
               aria-disabled={descartada || estado.resuelta}

@@ -12,7 +12,7 @@
 .mascota-celebra .mascota-brazo-der { transform-origin: 15% 10%; animation: mascota-arriba-der 0.55s ease-in-out 3; }
 .mascota-celebra .mascota-sombra { animation: mascota-sombra 0.55s ease-in-out 3; }
 .mascota-duda .mascota-cabeza { transform-origin: center bottom; animation: mascota-ladea 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
-.mascota-duda .mascota-boca { d: path('M50 50 Q60 46 70 50'); }
+.mascota-duda .mascota-boca { d: path('M49 51 Q60 47 71 51'); }
 
 @keyframes mascota-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes mascota-salto { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-18px); } }

@@ -127,4 +127,17 @@ describe('contenido/parejas.js', () => {
       }
     });
   });
+
+  it('tras varios envíos con errores, Bloqui ofrece una pista y la imagen y su casilla brillan', () => {
+    const tres = [{ items: [{ id: 'a', dibujo: '🅰️' }, { id: 'b', dibujo: '🅱️' }, { id: 'c', dibujo: '🅾️' }] }];
+    render(<UnirParejas rondas={tres} />);
+    poner('a', 'b'); // una imagen en la casilla equivocada
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole('button', { name: 'Enviar respuestas' }));
+    fireEvent.click(screen.getByRole('button', { name: '¡Sí, ayúdame!' }));
+    const imagen = document.querySelector('.pista-bloqui[aria-label^="Imagen de"]');
+    const casilla = document.querySelector('.pista-bloqui[aria-label^="Casilla de"]');
+    expect(imagen).toBeTruthy();
+    expect(imagen.getAttribute('aria-label').replace('Imagen de ', '')).toBe(casilla.getAttribute('aria-label').replace('Casilla de ', ''));
+    expect(screen.queryByRole('group', { name: 'Bloqui ofrece una pista' })).toBeNull();
+  });
 });

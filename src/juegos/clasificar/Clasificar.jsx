@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePista } from '../../components/usePista.js';
 import { useProgreso } from '../../components/useProgreso.js';
 import { grupos as GRUPOS } from '../../contenido/grupos.js';
 import { hablar } from '../../lib/voz.js';
@@ -29,6 +30,7 @@ export default function Clasificar({ grupos: datos = GRUPOS }) {
   });
 
   useProgreso(estado ? Object.keys(estado.puestas).length : 0, estado ? estado.banco.length : 0);
+  usePista(() => (estado && !estaTerminado(estado) ? { resaltar: ['pieza', 'grupo'], decir: 'Lleva este elemento a su grupo' } : null));
 
   if (!estado) {
     return (
@@ -40,12 +42,13 @@ export default function Clasificar({ grupos: datos = GRUPOS }) {
 
   const terminado = estaTerminado(estado);
   const libres = sueltas(estado);
+  const sugerida = libres.length ? piezaPorId(estado, libres[0]) : null; // la pista señala esta pieza y su grupo
 
   return (
     <div className="clasificar">
       <div className="clasificar-grupos">
         {estado.grupos.map((g, i) => (
-          <Destino key={i} id={i} onSoltar={soltar} className="clasificar-grupo" aria-label={`Grupo ${g.nombre}`}>
+          <Destino key={i} id={i} onSoltar={soltar} className="clasificar-grupo" data-pista={sugerida?.grupo === i ? 'grupo' : undefined} aria-label={`Grupo ${g.nombre}`}>
             <span className="clasificar-titulo">
               {g.dibujo && <span aria-hidden="true">{g.dibujo}</span>}
               <span>{g.nombre}</span>
@@ -71,7 +74,7 @@ export default function Clasificar({ grupos: datos = GRUPOS }) {
           {libres.map((id) => {
             const p = piezaPorId(estado, id);
             return (
-              <Pieza key={id} id={id} seleccionada={seleccionada === id} onElegir={elegir} aria-label={`Elemento ${nombreDe(p)}`}>
+              <Pieza key={id} id={id} seleccionada={seleccionada === id} onElegir={elegir} aria-label={`Elemento ${nombreDe(p)}`} data-pista={sugerida?.id === id ? 'pieza' : undefined}>
                 {p.dibujo}
               </Pieza>
             );

@@ -138,7 +138,7 @@
 /* --- Escena: la mascota al lado del tablero, que es una tarjeta sobre el cielo --- */
 .parejas-barra { padding: 0.5rem 1.2rem; background: rgba(255, 255, 255, 0.85); border: 3px solid #2b2140; border-radius: 999px; box-shadow: 0 4px 0 #2b2140; align-self: center; }
 .parejas-juego { display: flex; align-items: flex-end; gap: clamp(0.5rem, 2vw, 1.5rem); }
-.parejas-guia { flex: none; align-self: flex-end; padding-bottom: 0.5rem; }
+.parejas-guia { position: relative; flex: none; align-self: flex-end; padding-bottom: 0.5rem; }
 .parejas-tablero { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; padding: 1.2rem; background: rgba(255, 255, 255, 0.92); border: 3px solid #2b2140; border-radius: 1.6rem; box-shadow: 0 6px 0 #2b2140; }
 .parejas-banco.sin-piezas { display: none; }
 .parejas-trofeo { text-align: center; font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; animation: parejas-pop 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
