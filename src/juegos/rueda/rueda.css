@@ -9,8 +9,8 @@
 }
 .pantalla:has(.rueda) .volver { font-size: 2rem; }
 
-.rueda-tablero { position: relative; width: min(100%, 30rem, 62vh); aspect-ratio: 1; }
-.rueda-svg { width: 100%; height: 100%; display: block; will-change: transform; filter: drop-shadow(0 0.4rem 0 rgba(43, 33, 64, 0.35)); }
+.rueda-tablero { position: relative; width: min(100%, 30rem, 62vh); aspect-ratio: 1; transform: perspective(1000px) rotateX(16deg); transform-origin: center 70%; margin-bottom: -1rem; }
+.rueda-svg { width: 100%; height: 100%; display: block; will-change: transform; filter: drop-shadow(0 0.5rem 0 #2b2140) drop-shadow(0 1rem 0 #54487a) drop-shadow(0 1.8rem 1.4rem rgba(43, 33, 64, 0.3)); }
 .rueda-flecha { position: absolute; top: -0.9rem; left: 50%; z-index: 1; transform: translateX(-50%); font-size: 2.6rem; line-height: 1; color: #c0302f; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff; }
 .rueda-svg text { font-family: inherit; font-weight: 800; user-select: none; }
 

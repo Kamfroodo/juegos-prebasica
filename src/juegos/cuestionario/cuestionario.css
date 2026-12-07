@@ -35,10 +35,16 @@
   background: var(--color);
   border: 0.35rem solid var(--tinta);
   border-radius: 1.2rem;
-  box-shadow: 0 0.35rem 0 rgba(43, 33, 64, 0.35);
+  background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 0.3rem 0 rgba(255, 255, 255, 0.35), 0 0.5rem 0 rgba(43, 33, 64, 0.5), 0 1rem 1.2rem rgba(43, 33, 64, 0.2);
   cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.12s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.cuestionario-opcion:hover { filter: brightness(1.08); }
+@media (hover: hover) and (pointer: fine) {
+  .cuestionario-opcion:hover:not(:disabled):not([aria-disabled='true']) { transform: translateY(-0.2rem); filter: brightness(1.06); }
+}
+.cuestionario-opcion:active:not(:disabled):not([aria-disabled='true']) { transform: translateY(0.35rem); box-shadow: inset 0 0.3rem 0 rgba(255, 255, 255, 0.35), 0 0.15rem 0 rgba(43, 33, 64, 0.5); }
+@media (prefers-reduced-motion: reduce) { .cuestionario-opcion { transition: none; } }
 .cuestionario-opcion.descartada { opacity: 0.35; cursor: default; box-shadow: none; filter: grayscale(0.6); }
 .cuestionario-opcion.acertada { background: #1f8a4c; }
 .cuestionario-opcion[aria-disabled='true']:not(.acertada):not(.descartada) { cursor: default; opacity: 0.7; }

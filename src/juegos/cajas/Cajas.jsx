@@ -65,8 +65,17 @@ export default function Cajas({ cajas: datos = CAJAS }) {
               aria-disabled={abierta}
               onClick={() => abrirCaja(i)}
             >
-              <span className="caja-icono" aria-hidden="true">{abierta ? c.dibujo || '📭' : '🎁'}</span>
-              <span className="caja-numero" aria-hidden="true">{abierta && !c.dibujo ? c.texto : i + 1}</span>
+              {/* La caja gira en 3D: el frente es el regalo cerrado y el dorso, lo que había dentro. */}
+              <span className="caja-giro" aria-hidden="true">
+                <span className="caja-cara caja-frente">
+                  <span className="caja-icono">🎁</span>
+                  <span className="caja-numero">{i + 1}</span>
+                </span>
+                <span className="caja-cara caja-dorso">
+                  <span className="caja-icono">{c.dibujo || '📭'}</span>
+                  <span className="caja-numero">{c.dibujo ? i + 1 : c.texto}</span>
+                </span>
+              </span>
             </button>
           );
         })}

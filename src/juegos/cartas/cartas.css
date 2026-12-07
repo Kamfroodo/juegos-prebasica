@@ -23,8 +23,10 @@
   background: #fff;
   border: 0.35rem solid var(--tinta);
   border-radius: 1.5rem;
-  box-shadow: 0 0.5rem 0 rgba(43, 33, 64, 0.35);
-  animation: cartas-sale 0.3s ease-out;
+  background: linear-gradient(160deg, #fff 0%, #eef6ff 100%);
+  box-shadow: 0 0.9rem 0 rgba(43, 33, 64, 0.3), 0 1.6rem 2rem rgba(43, 33, 64, 0.18);
+  transform-origin: center;
+  animation: cartas-voltea 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .cartas-dorso { background: repeating-linear-gradient(45deg, #2f7de1 0 1rem, #5a9bf0 1rem 2rem); font-size: clamp(5rem, 14vw, 9rem); animation: none; }
 .cartas-dibujo { display: flex; justify-content: center; gap: 0.2em; font-size: clamp(3rem, calc(40vw / var(--cantidad, 1)), 8rem); line-height: 1; }
@@ -41,5 +43,6 @@
 .cartas .btn { font-family: inherit; font-size: 1.3rem; padding: 0.9rem 1.8rem; border: 2px solid var(--tinta); border-radius: 0.75rem; cursor: pointer; font-weight: 700; box-shadow: 0 3px 0 rgba(43, 33, 64, 0.35); background: #fff; color: var(--tinta); }
 .cartas .btn-primario { background: #1f5fbf; color: #fff; }
 
-@keyframes cartas-sale { from { transform: translateY(1rem) scale(0.96); opacity: 0.4; } to { transform: none; opacity: 1; } }
+/* La carta sale del mazo girando de canto hasta quedar de frente */
+@keyframes cartas-voltea { from { transform: perspective(1200px) rotateY(-100deg) translateY(1rem); opacity: 0.3; } to { transform: perspective(1200px) rotateY(0) translateY(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cartas-carta { animation: none; } }
