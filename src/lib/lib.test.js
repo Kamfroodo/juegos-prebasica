@@ -1,6 +1,6 @@
 import { barajar, barajarDistinto } from './barajar.js';
 import { hablar } from './voz.js';
-import { sonarAcierto, sonarSuave } from './sonidos.js';
+import { sonarAcierto, sonarSuave, sonarPop, sonarFiesta } from './sonidos.js';
 import { nombreNumero, cuentaEnVoz } from './numeros.js';
 
 // Generador de azar repetible para las pruebas.
@@ -75,6 +75,8 @@ describe('sonidos', () => {
   it('sonarAcierto y sonarSuave no fallan sin AudioContext', () => {
     sonarAcierto();
     sonarSuave();
+    sonarPop();
+    sonarFiesta();
   });
 });
 

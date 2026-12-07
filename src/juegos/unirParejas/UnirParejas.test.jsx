@@ -83,6 +83,8 @@ describe('UnirParejas', () => {
     for (const id of ['c', 'd']) poner(id, id);
     fireEvent.click(screen.getByRole('button', { name: 'Enviar respuestas' }));
     expect(screen.getByRole('status').textContent).toMatch(/Lo lograste/);
+    expect(document.querySelector('.confeti')).toBeTruthy();
+    expect(document.querySelector('.mascota-celebra')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Jugar otra vez' }));
     expect(screen.getByText('1 de 2')).toBeTruthy();
     expect(screen.getByLabelText('Imagen de a')).toBeTruthy();

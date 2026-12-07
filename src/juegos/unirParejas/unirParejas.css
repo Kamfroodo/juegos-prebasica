@@ -10,7 +10,7 @@
 /* El botón 🏠 queda más chico en este juego para no tapar el contenido. */
 .pantalla:has(.parejas) .volver { font-size: 2rem; }
 
-.parejas-barra { display: flex; justify-content: center; align-items: center; gap: 2rem; font-size: 1.6rem; font-weight: 700; }
+.parejas-barra { display: flex; justify-content: center; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 1.6rem; font-weight: 700; }
 .parejas-rondas { display: flex; align-items: center; gap: 0.75rem; }
 .parejas-flecha {
   font: inherit;
@@ -30,9 +30,9 @@
   gap: 0.6rem;
   min-height: 7.5rem;
   padding: 0.6rem;
-  background: #fff;
-  border: 2px solid #c9c2d8;
-  border-radius: 0.8rem;
+  background: #fff4c2;
+  border: 3px dashed #2b2140;
+  border-radius: 1.2rem;
 }
 
 .parejas .parejas-pieza,
@@ -47,7 +47,8 @@
   line-height: 1;
   border-radius: 0.6rem;
 }
-.parejas .parejas-pieza { border: 0.4rem solid; background: #fff; }
+.parejas .parejas-pieza { border: 0.4rem solid; background: #fff; border-radius: 1rem; box-shadow: 0 4px 0 #2b2140; cursor: grab; transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.15s cubic-bezier(0.23, 1, 0.32, 1); }
+.parejas .parejas-pieza:active { transform: translateY(3px); box-shadow: 0 1px 0 #2b2140; }
 
 .parejas-casillas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem 1.5rem; }
 .parejas-par { display: flex; align-items: center; justify-content: center; gap: 1rem; }
@@ -116,4 +117,69 @@
 @media (max-width: 34rem) {
   .parejas-casillas { grid-template-columns: minmax(0, 1fr); }
   .parejas-pie { flex-wrap: wrap; justify-content: center; }
+}
+
+/* --- Aspecto animado: estrellas, pop al colocar, pulso al acertar y confeti --- */
+
+.parejas-puesta { animation: parejas-pop 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+.parejas .parejas-casilla.correcta { animation: parejas-acierto 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
+.parejas .parejas-casilla.incorrecta { animation: parejas-duda 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+.parejas .parejas-casilla { border-radius: 1rem; }
+.parejas .parejas-casilla.vacia { border-style: dashed; }
+
+@keyframes parejas-pop { from { transform: scale(0.6); opacity: 0.4; } 60% { transform: scale(1.12); } to { transform: scale(1); opacity: 1; } }
+@keyframes parejas-acierto { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes parejas-duda { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .parejas .parejas-pieza:hover { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 8px 0 #2b2140; }
+}
+
+.confeti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.confeti span {
+  position: absolute;
+  top: -2rem;
+  left: var(--x);
+  width: 0.8rem;
+  height: 1.3rem;
+  border-radius: 0.15rem;
+  opacity: 0;
+  animation: confeti-cae 1.8s cubic-bezier(0.23, 1, 0.32, 1) var(--demora) forwards;
+}
+@keyframes confeti-cae {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(var(--giro)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parejas-puesta, .parejas .parejas-casilla.correcta, .parejas .parejas-casilla.incorrecta { animation: none; }
+  .confeti span { animation: confeti-aparece 1.2s ease-out var(--demora) forwards; top: calc(var(--demora) * 1.2); }
+  @keyframes confeti-aparece { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+/* --- Escena: la mascota al lado del tablero, que es una tarjeta sobre el cielo --- */
+.parejas-barra { padding: 0.5rem 1.2rem; background: rgba(255, 255, 255, 0.85); border: 3px solid #2b2140; border-radius: 999px; box-shadow: 0 4px 0 #2b2140; align-self: center; }
+.parejas-juego { display: flex; align-items: flex-end; gap: clamp(0.5rem, 2vw, 1.5rem); }
+.parejas-guia { flex: none; align-self: flex-end; padding-bottom: 0.5rem; }
+.parejas-tablero { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; padding: 1.2rem; background: rgba(255, 255, 255, 0.92); border: 3px solid #2b2140; border-radius: 1.6rem; box-shadow: 0 6px 0 #2b2140; }
+.parejas-banco.sin-piezas { display: none; }
+.parejas-trofeo { text-align: center; font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; animation: parejas-pop 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
+.parejas-par { padding: 0.5rem 0.9rem; background: #f4f9ff; border: 2px solid #b6d8f2; border-radius: 1rem; }
+.parejas-estado { padding: 0.2rem 1rem; background: rgba(255, 255, 255, 0.85); border-radius: 999px; align-self: center; }
+
+/* Botones del pie: grandes y de colores */
+.parejas .btn-grande { font-size: 1.5rem; padding: 0.9rem 2.2rem; }
+.parejas .btn-enviar { background: #2f9e44; color: #fff; box-shadow: 0 5px 0 #1b6b2d; }
+.parejas .btn-primario { box-shadow: 0 5px 0 #143f80; }
+.parejas .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(43, 33, 64, 0.5); }
+.parejas .btn { transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.12s cubic-bezier(0.23, 1, 0.32, 1); }
+.parejas-icono { width: 3.6rem; height: 3.6rem; border-width: 3px; box-shadow: 0 3px 0 #2b2140; }
+.parejas-icono:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+
+@media (max-width: 52rem) {
+  .parejas-juego { flex-direction: column; align-items: center; }
+  .parejas-guia { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parejas-trofeo { animation: none; }
 }

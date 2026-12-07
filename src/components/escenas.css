@@ -1,0 +1,53 @@
+/* Escena de cielo: capa fija detrás del juego. Las nubes solo se mueven con transform. */
+.cielo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #7ec8f7 0%, #bfe6fb 55%, #eaf8ff 100%);
+}
+.cielo-sol {
+  position: absolute;
+  top: 6vh;
+  right: 8vw;
+  width: clamp(4rem, 9vw, 7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd43b;
+  box-shadow: 0 0 0 1rem rgba(255, 212, 59, 0.3), 0 0 0 2.2rem rgba(255, 212, 59, 0.15);
+}
+.nube {
+  position: absolute;
+  left: 0;
+  width: 9rem;
+  height: 2.8rem;
+  background: #fff;
+  border-radius: 3rem;
+  opacity: 0.95;
+  animation: nube-pasa var(--dur, 70s) linear infinite;
+  animation-delay: var(--demora, 0s);
+}
+.nube::before, .nube::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.nube::before { width: 3.6rem; height: 3.6rem; left: 1.4rem; top: -1.8rem; }
+.nube::after { width: 2.8rem; height: 2.8rem; left: 4.6rem; top: -1.2rem; }
+.nube-1 { top: 12vh; --dur: 80s; --demora: -20s; }
+.nube-2 { top: 28vh; --dur: 110s; --demora: -70s; transform: scale(0.7); }
+.nube-3 { top: 6vh; --dur: 95s; --demora: -45s; }
+@keyframes nube-pasa { from { translate: -12rem 0; } to { translate: calc(100vw + 4rem) 0; } }
+
+.loma { position: absolute; left: -10vw; right: -10vw; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.loma-atras { bottom: 0; height: 22vh; background: #8fd694; }
+.loma-frente { bottom: -6vh; height: 20vh; background: #5cc16a; border-top: 4px solid #3da34d; }
+
+/* Barra de progreso con trofeo */
+.progreso { display: flex; align-items: center; gap: 0.6rem; width: min(100%, 28rem); }
+.progreso-pista { flex: 1; height: 1.5rem; background: #fff; border: 3px solid #2b2140; border-radius: 999px; overflow: hidden; }
+.progreso-relleno { height: 100%; width: 100%; transform-origin: left center; background: repeating-linear-gradient(45deg, #ffa94d 0 0.8rem, #ffc078 0.8rem 1.6rem); transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+.progreso-trofeo { font-size: 2rem; filter: grayscale(1) opacity(0.45); transition: filter 0.3s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+.progreso-trofeo.completo { filter: none; transform: scale(1.25) rotate(-8deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nube { animation: none; translate: 20vw 0; }
+  .progreso-relleno, .progreso-trofeo { transition: none; }
+}

@@ -44,3 +44,13 @@ export function sonarAcierto() {
 export function sonarSuave() {
   tocar([220], 0.2, 'triangle', 0.08);
 }
+
+// Un "pop" corto y alegre al colocar una pieza.
+export function sonarPop() {
+  tocar([392, 587], 0.07, 'triangle', 0.12);
+}
+
+// Fanfarria breve para cuando se completa una actividad.
+export function sonarFiesta() {
+  tocar([523, 659, 784, 1047, 784, 1047], 0.13, 'triangle', 0.14);
+}

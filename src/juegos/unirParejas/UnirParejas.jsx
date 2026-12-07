@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { rondas as RONDAS } from '../../contenido/parejas.js';
 import { hablar } from '../../lib/voz.js';
-import { sonarAcierto, sonarSuave } from '../../lib/sonidos.js';
+import { sonarAcierto, sonarSuave, sonarPop, sonarFiesta } from '../../lib/sonidos.js';
 import { useColocacion } from '../../hooks/useColocacion.js';
 import Pieza from '../../components/Pieza.jsx';
 import Destino from '../../components/Destino.jsx';
+import Mascota from '../../components/Mascota.jsx';
+import EscenaCielo from '../../components/EscenaCielo.jsx';
+import BarraProgreso from '../../components/BarraProgreso.jsx';
 import {
   COLORES,
   crearRonda,
@@ -19,6 +22,26 @@ import {
 } from './logica.js';
 import './unirParejas.css';
 
+// Confeti de fiesta: posiciones fijas (sin azar) para que sea predecible y fácil de probar.
+const COLORES_CONFETI = ['#ff6b6b', '#ffd43b', '#4dabf7', '#69db7c', '#da77f2', '#ffa94d'];
+function Confeti() {
+  return (
+    <div className="confeti" aria-hidden="true">
+      {Array.from({ length: 28 }, (_, i) => (
+        <span
+          key={i}
+          style={{
+            '--x': `${(i * 37) % 100}%`,
+            '--giro': `${(i % 2 ? 1 : -1) * (180 + ((i * 53) % 360))}deg`,
+            '--demora': `${(i % 7) * 70}ms`,
+            background: COLORES_CONFETI[i % COLORES_CONFETI.length],
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 const preparar = (datos) => datos.filter((r) => r.items.length >= 2).map((r) => crearRonda(r.items));
 
 export default function UnirParejas({ rondas: datos = RONDAS }) {
@@ -28,6 +51,7 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
   const [segundos, setSegundos] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [sonido, setSonido] = useState(true);
+  const [animo, setAnimo] = useState('quieta'); // cómo se ve la mascota: quieta, celebra o duda
 
   const ronda = rondas[indice];
   const estado = estados[indice];
@@ -40,6 +64,21 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
     return () => clearInterval(reloj);
   }, [pausado, terminado]);
 
+  // La mascota vuelve a quedarse quieta unos segundos después de reaccionar.
+  useEffect(() => {
+    if (animo === 'quieta') return undefined;
+    const t = setTimeout(() => setAnimo('quieta'), 1800);
+    return () => clearTimeout(t);
+  }, [animo]);
+
+  // Al terminar todas las rondas: fiesta (mascota y fanfarria).
+  useEffect(() => {
+    if (!terminado) return;
+    setAnimo('celebra');
+    if (sonido) sonarFiesta();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [terminado]);
+
   const actualizar = (cambio) => setEstados((todos) => todos.map((e, i) => (i === indice ? cambio(e) : e)));
   const suave = () => sonido && sonarSuave();
 
@@ -50,6 +89,7 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
       return;
     }
     actualizar((e) => colocar(e, piezaId, casillaId));
+    if (sonido) sonarPop();
   });
 
   if (rondas.length === 0) {
@@ -75,9 +115,13 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
     actualizar(() => nuevo);
     if (incorrectas(nuevo).length > 0) {
       suave();
+      setAnimo('duda');
       return;
     }
-    if (sonido && nuevo.bloqueadas.length > estado.bloqueadas.length) sonarAcierto();
+    if (nuevo.bloqueadas.length > estado.bloqueadas.length) {
+      setAnimo('celebra');
+      if (sonido) sonarAcierto();
+    }
     if (sonido && rondaCompleta(nuevo, ronda)) hablar('¡Muy bien!');
   };
 
@@ -102,6 +146,8 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
 
   return (
     <div className="parejas">
+      <EscenaCielo />
+      {terminado && <Confeti />}
       <div className="parejas-barra">
         <span className="parejas-tiempo" role="timer" aria-label="Tiempo">{formatearTiempo(segundos)}</span>
         <div className="parejas-rondas">
@@ -109,10 +155,18 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
           <span>{indice + 1} de {rondas.length}</span>
           <button type="button" className="parejas-flecha" aria-label="Ronda siguiente" disabled={indice === rondas.length - 1} onClick={() => setIndice(indice + 1)}>▶</button>
         </div>
+        <BarraProgreso valor={estado.bloqueadas.length} total={ronda.casillas.length} etiqueta="Aciertos de esta ronda" />
       </div>
 
+      <div className="parejas-juego">
+      <div className="parejas-guia">
+        <Mascota estado={animo === 'quieta' && seleccionada !== null ? 'atenta' : animo} tamano="clamp(7rem, 15vw, 14rem)" />
+      </div>
       <div className={pausado ? 'parejas-tablero pausado' : 'parejas-tablero'} aria-hidden={pausado ? 'true' : undefined}>
-        <div className="parejas-banco" aria-label="Imágenes para colocar">
+        {terminado && libres.length === 0 && (
+          <div className="parejas-trofeo" aria-hidden="true">🏆</div>
+        )}
+        <div className={libres.length === 0 ? 'parejas-banco sin-piezas' : 'parejas-banco'} aria-label="Imágenes para colocar">
           {libres.map((id) => (
             <Pieza
               key={id}
@@ -154,6 +208,8 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
         </div>
       </div>
 
+      </div>
+
       {pausado && (
         <div className="parejas-pausa">
           <p>⏸ Pausado</p>
@@ -176,7 +232,7 @@ export default function UnirParejas({ rondas: datos = RONDAS }) {
         {terminado ? (
           <button type="button" className="btn btn-primario btn-grande" onClick={reiniciar}>Jugar otra vez</button>
         ) : (
-          <button type="button" className="btn btn-claro btn-grande" disabled={pausado} onClick={enviarRespuestas}>Enviar respuestas</button>
+          <button type="button" className="btn btn-enviar btn-grande" disabled={pausado} onClick={enviarRespuestas}>Enviar respuestas</button>
         )}
         <div className="parejas-extras">
           <button type="button" className="parejas-icono" aria-label={sonido ? 'Silenciar' : 'Activar sonido'} aria-pressed={sonido} onClick={() => setSonido(!sonido)}>

@@ -1,0 +1,27 @@
+/* Bloqui: movimiento solo con transform. Respira en reposo; salta al celebrar; ladea la cabeza si duda. */
+.mascota { overflow: visible; flex: none; }
+.mascota-sombra { fill: rgba(43, 33, 64, 0.18); transform-origin: 60px 134px; }
+.mascota-cuerpo, .mascota-cabeza, .mascota-brazo-izq, .mascota-brazo-der { transform-box: fill-box; transform-origin: center bottom; }
+
+.mascota-quieta .mascota-cuerpo { animation: mascota-respira 2.6s ease-in-out infinite; }
+.mascota-atenta .mascota-cuerpo { animation: mascota-respira 2.6s ease-in-out infinite; }
+.mascota-atenta .mascota-cabeza { animation: mascota-mira 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+.mascota-atenta .mascota-ojo { transform: translate(2px, 2px); }
+.mascota-celebra .mascota-cuerpo { animation: mascota-salto 0.55s cubic-bezier(0.23, 1, 0.32, 1) 3; }
+.mascota-celebra .mascota-brazo-izq { transform-origin: 85% 10%; animation: mascota-arriba-izq 0.55s ease-in-out 3; }
+.mascota-celebra .mascota-brazo-der { transform-origin: 15% 10%; animation: mascota-arriba-der 0.55s ease-in-out 3; }
+.mascota-celebra .mascota-sombra { animation: mascota-sombra 0.55s ease-in-out 3; }
+.mascota-duda .mascota-cabeza { transform-origin: center bottom; animation: mascota-ladea 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+.mascota-duda .mascota-boca { d: path('M50 50 Q60 46 70 50'); }
+
+@keyframes mascota-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes mascota-salto { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-18px); } }
+@keyframes mascota-sombra { 0%, 100% { transform: scale(1); } 45% { transform: scale(0.7); } }
+@keyframes mascota-arriba-izq { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(150deg); } }
+@keyframes mascota-arriba-der { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-150deg); } }
+@keyframes mascota-mira { from { transform: rotate(0); } to { transform: rotate(6deg); } }
+@keyframes mascota-ladea { from { transform: rotate(0); } to { transform: rotate(-9deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascota * { animation: none !important; }
+}
